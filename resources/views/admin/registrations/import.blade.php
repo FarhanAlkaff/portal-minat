@@ -39,13 +39,17 @@
             <ol class="small mb-3" style="padding-left:1.1rem;">
                 <li>Download template terlebih dahulu untuk contoh format</li>
                 <li>Kolom wajib: <code>academic_year_name, grade_code, full_name, birth_place, birth_date, father_name, mother_name, grandfather_name</code></li>
-                <li>Format tanggal: <code>YYYY-MM-DD</code></li>
+                <li>Kolom <code>campus_name</code> (atau <code>kampus / lokasi</code>): Isi dengan <code>KM 3</code> (Sudirman) atau <code>KM 7</code> (Sukarela). Jika kosong, otomatis memakai Kampus KM 3.</li>
+                <li>Kolom <code>kategori_murid</code> (atau <code>category_name</code>): Isi dengan <code>Siswa Baru</code> atau <code>Pindahan</code>. Jika kosong, otomatis memakai <code>Siswa Baru</code>.</li>
+                <li>Format tanggal: <code>YYYY-MM-DD</code> (contoh: <code>2022-05-10</code>)</li>
+                <li>Kolom <code>date_creat</code>: Opsional (tanggal pendaftaran asli calon murid). Jika kosong, otomatis memakai tanggal saat import.</li>
                 <li>Grade code: <code>PG, TK-A, TK-B, SD, SMP, SMA</code></li>
                 <li>Gender: <code>L</code> atau <code>P</code></li>
-                <li>Baris duplikat akan otomatis di-skip (tidak error, tapi tercatat)</li>
-                <li>Nomor pendaftaran dibuat otomatis mengikuti sequence tahun+grade</li>
+                <li>Nomor pendaftaran dibuat berurutan sesuai urutan baris file CSV dari atas ke bawah tanpa ada nomor yang terlewat (dengan kode <code>-3-</code> untuk KM 3 Sudirman dan kode <code>-7-</code> untuk KM 7 Sukarela).</li>
+                <li>Tahun ajaran lampau (sebelum tahun ajaran aktif saat ini) akan otomatis dilewati dan tidak dimasukkan ke sistem.</li>
+                <li>Jika terdapat data duplikat (calon murid yang sama), sistem otomatis mengganti dan memperbarui datanya dengan data baris terakhir (terbaru).</li>
             </ol>
-            <div class="alert alert-info small mb-0"><i class="bi bi-info-circle me-1"></i>Setiap baris tetap melalui validasi usia terhadap tanggal 1 Juli tahun ajaran yang bersangkutan.</div>
+            <div class="alert alert-info small mb-0"><i class="bi bi-info-circle me-1"></i>Calon murid yang belum mencukupi batas usia tetap berhasil diimpor dengan penanda khusus <b>Belum Cukup Umur</b>.</div>
         </div>
     </div>
 </div>

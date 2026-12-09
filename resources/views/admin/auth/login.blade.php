@@ -117,7 +117,7 @@
     }
 
     .brand-title {
-        font-family: 'Fraunces', Georgia, serif;
+        font-family: 'Arsenica Antiqua', Georgia, serif;
         font-size: 2.1rem;
         font-weight: 700;
         letter-spacing: -0.02em;
@@ -172,7 +172,7 @@
     }
 
     .login-form-header h2 {
-        font-family: 'Fraunces', Georgia, serif;
+        font-family: 'Arsenica Antiqua', Georgia, serif;
         font-size: 1.85rem;
         font-weight: 700;
         color: var(--azhar-green-dark);
@@ -333,7 +333,7 @@
                             @if($logo && file_exists(public_path($logo)))
                                 <img src="{{ asset($logo) }}" alt="Logo Al-Azhar Cairo Palembang">
                             @else
-                                <span class="fw-bold" style="font-family:'Fraunces',serif; font-size:1.8rem; color:var(--azhar-green);">AZ</span>
+                                <span class="fw-bold" style="font-family:'Arsenica Antiqua', Georgia, serif; font-size:1.8rem; color:var(--azhar-green);">AZ</span>
                             @endif
                         </div>
 
@@ -403,10 +403,10 @@
                         <p>Silakan masukkan akun Anda untuk melanjutkan ke dashboard manajemen PMB.</p>
                     </div>
 
-                    @if(session('warning') || request()->has('timeout'))
+                    @if(session('warning') || !empty($warning) || request()->has('timeout'))
                         <div class="alert alert-warning d-flex align-items-center py-2 px-3 mb-4 rounded-3 border-0 shadow-sm" style="background:#FEF3C7; color:#92400E;">
                             <i class="bi bi-shield-exclamation fs-5 me-2" style="color:#D97706;"></i>
-                            <div style="font-size:0.88rem;">{{ session('warning') ?? 'Sesi Anda telah berakhir karena tidak ada aktivitas selama 30 menit demi keamanan. Silakan login kembali.' }}</div>
+                            <div style="font-size:0.88rem;">{{ session('warning') ?? ($warning ?? 'Sesi Anda telah berakhir karena tidak ada aktivitas selama 30 menit demi keamanan. Silakan login kembali.') }}</div>
                         </div>
                     @endif
 

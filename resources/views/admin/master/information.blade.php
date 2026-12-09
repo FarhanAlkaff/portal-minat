@@ -50,6 +50,11 @@
                         <i class="bi bi-images me-1 text-azhar"></i> Slider Foto <span class="badge bg-secondary rounded-pill ms-1" style="font-size:0.7rem;">{{ $sliders->count() }}</span>
                     </button>
                 </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-3 py-2 fw-semibold" id="faq-tab" data-bs-toggle="pill" data-bs-target="#faq-content" type="button" role="tab">
+                        <i class="bi bi-patch-question-fill me-1 text-azhar"></i> Kelola FAQ <span class="badge bg-purple rounded-pill ms-1" style="font-size:0.7rem; background: var(--azhar-green); color: #fff;">{{ $faqs->count() }}</span>
+                    </button>
+                </li>
             </ul>
 
             <button type="submit" class="btn btn-azhar px-4 py-2 rounded-3 shadow-xs" data-testid="btn-save-info">
@@ -83,6 +88,84 @@
                         <div class="mb-0">
                             <label class="form-label fw-semibold">Deskripsi Singkat Hero</label>
                             <textarea class="form-control" rows="3" name="landing_hero_description" placeholder="Selamat datang di portal resmi pendaftaran Al-Azhar Cairo Palembang...">{{ $settings['landing_hero_description'] ?? '' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 rounded-4 shadow-sm p-4 mb-4">
+                        <h5 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-pen-fill text-success"></i> Kepala Sekolah &amp; TTD Digital (SK Hasil Observasi)
+                        </h5>
+                        <p class="text-muted small mb-3">Ditampilkan otomatis pada dokumen PDF <strong>SK Hasil Observasi</strong> yang dapat diunduh oleh orang tua murid.</p>
+                        @php
+                            $sigPath = $settings['principal_signature_path'] ?? null;
+                            $stampPath = $settings['principal_stamp_path'] ?? null;
+                        @endphp
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label fw-semibold">Nama Kepala Sekolah</label>
+                                <input class="form-control" name="principal_name" value="{{ $settings['principal_name'] ?? '' }}" placeholder="Contoh: Pretti Maha Sari, S.Pd., Gr., M.Pd" data-testid="input-principal-name">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-semibold">NIY / NIP (Opsional)</label>
+                                <input class="form-control" name="principal_nip" value="{{ $settings['principal_nip'] ?? '' }}" placeholder="Contoh: 199110201401170032">
+                            </div>
+                            <div class="col-md-7">
+                                <label class="form-label fw-semibold">Unggah Scan Tanda Tangan (PNG Transparan disarankan)</label>
+                                <input type="file" name="principal_signature" accept="image/*" class="form-control" data-testid="input-principal-signature">
+                                <small class="text-muted">Format: PNG, JPG, WebP, SVG (Maks. 2MB)</small>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="p-2 rounded-3 text-center h-100 d-flex flex-column justify-content-center" style="background:#FAF7FC;border:1px dashed #D8B4FE;">
+                                    @if($sigPath && file_exists(public_path($sigPath)))
+                                        <img src="{{ asset($sigPath) }}?v={{ time() }}" style="max-height:60px;object-fit:contain;" class="mx-auto mb-1">
+                                        <div class="form-check form-switch d-inline-flex justify-content-center gap-2 small">
+                                            <input class="form-check-input" type="checkbox" name="principal_signature_remove" value="1" id="sigRemove">
+                                            <label class="form-check-label text-danger" for="sigRemove">Hapus TTD</label>
+                                        </div>
+                                    @else
+                                        <span class="small text-muted">Belum ada TTD terunggah</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-7">
+                                <label class="form-label fw-semibold">Unggah Stempel Sekolah (Opsional, PNG Transparan)</label>
+                                <input type="file" name="principal_stamp" accept="image/*" class="form-control" data-testid="input-principal-stamp">
+                            </div>
+                            <div class="col-md-5">
+                                <div class="p-2 rounded-3 text-center h-100 d-flex flex-column justify-content-center" style="background:#FAF7FC;border:1px dashed #D8B4FE;">
+                                    @if($stampPath && file_exists(public_path($stampPath)))
+                                        <img src="{{ asset($stampPath) }}?v={{ time() }}" style="max-height:60px;object-fit:contain;" class="mx-auto mb-1">
+                                        <div class="form-check form-switch d-inline-flex justify-content-center gap-2 small">
+                                            <input class="form-check-input" type="checkbox" name="principal_stamp_remove" value="1" id="stampRemove">
+                                            <label class="form-check-label text-danger" for="stampRemove">Hapus Stempel</label>
+                                        </div>
+                                    @else
+                                        <span class="small text-muted">Belum ada stempel</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Tanggal Mulai Daftar Ulang (SK)</label>
+                                <input class="form-control" name="sk_rereg_start_date" value="{{ $settings['sk_rereg_start_date'] ?? '20 Juli 2026' }}" placeholder="20 Juli 2026">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Batas Akhir Daftar Ulang (SK)</label>
+                                <input class="form-control" name="sk_rereg_end_date" value="{{ $settings['sk_rereg_end_date'] ?? '29 Juli 2026' }}" placeholder="29 Juli 2026">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Rincian Biaya Daftar Ulang di SK (1 item per baris: <code>Nama Item|Nominal</code>)</label>
+                                <textarea class="form-control font-monospace small" rows="5" name="sk_fee_items" placeholder="Wakaf Pembangunan|7500000&#10;Infaq Pendidikan|4500000&#10;Seragam|1300000&#10;Buku Setahun + LK Setahun|1000000&#10;SPP Juli 2026|900000">{{ $settings['sk_fee_items'] ?? "Wakaf Pembangunan|7500000\nInfaq Pendidikan|4500000\nSeragam|1300000\nBuku Setahun + LK Setahun|1000000\nSPP Juli 2026|900000" }}</textarea>
+                            </div>
+                            <div class="col-md-7">
+                                <label class="form-label fw-semibold">Keterangan Diskon (Opsional)</label>
+                                <input class="form-control" name="sk_discount_label" value="{{ $settings['sk_discount_label'] ?? 'Discount (25% dari Wakaf Pembangunan)' }}" placeholder="Discount (25% dari Wakaf Pembangunan)">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-semibold">Nominal Diskon (Rp)</label>
+                                <input type="number" class="form-control" name="sk_discount_amount" value="{{ $settings['sk_discount_amount'] ?? '1875000' }}" min="0">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -146,12 +229,85 @@
                         </div>
                     </div>
 
-                    <div class="col-md-6">
-                        <div class="p-3 rounded-3 h-100" style="background:#FAF7FC;border:1px solid #ECE3F5;">
-                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-2">
-                                <i class="bi bi-check2-square text-success"></i> Persyaratan Pendaftaran
-                            </label>
-                            <textarea class="form-control" rows="5" name="info_persyaratan" placeholder="Syarat berkas: Akta Kelahiran, Kartu Keluarga, Pasfoto...">{{ $settings['info_persyaratan'] ?? '' }}</textarea>
+                    <div class="col-12">
+                        <div class="p-3.5 p-md-4 rounded-4" style="background:#FAF7FC;border:1.5px solid #E9D8FD;">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom">
+                                <div>
+                                    <label class="form-label fw-bold text-dark mb-0 d-flex align-items-center gap-2 fs-6">
+                                        <i class="bi bi-card-checklist text-azhar"></i> Rincian Persyaratan Pendaftaran per Jenjang
+                                    </label>
+                                    <small class="text-muted">Setiap baris teks akan otomatis menjadi poin daftar persyaratan pada halaman <code>/persyaratan</code>. Tanda bintang (*) menandakan berkas wajib.</small>
+                                </div>
+                                <a href="{{ route('info.persyaratan') }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-3 shadow-2xs">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i>Lihat Halaman Persyaratan
+                                </a>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="bg-white p-3 rounded-3 border h-100 shadow-2xs">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-1.5 small mb-0">
+                                                <span class="badge rounded-circle p-1" style="background:#F3E8FF;color:#6B2D8C;"><i class="bi bi-stars"></i></span>
+                                                PG - TK Islam Al-Azhar Cairo
+                                            </label>
+                                            <div class="form-check form-switch mb-0">
+                                                <input class="form-check-input" type="checkbox" name="req_pgtk_active" id="req_pgtk_active" value="1" {{ ($settings['req_pgtk_active'] ?? '1') == '1' ? 'checked' : '' }}>
+                                                <label class="form-check-label small fw-semibold" for="req_pgtk_active" style="font-size:0.75rem;">Aktif di Web</label>
+                                            </div>
+                                        </div>
+                                        <textarea class="form-control font-monospace small" rows="6" name="req_pgtk" placeholder="Membayar Uang Pendaftaran Sebesar Rp.300.000,-*&#10;Mengisi Formulir Pendaftaran*&#10;Menyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*&#10;Menyerahkan Pas Foto Berwarna Ukuran 3 X 4 Sebanyak 5 Lembar*&#10;Menyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*&#10;Menyerahkan Fotocopy KK Sebanyak 2(dua) Lembar*">{{ $settings['req_pgtk'] ?? "Membayar Uang Pendaftaran Sebesar Rp.300.000,-*\nMengisi Formulir Pendaftaran*\nMenyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*\nMenyerahkan Pas Foto Berwarna Ukuran 3 X 4 Sebanyak 5 Lembar*\nMenyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*\nMenyerahkan Fotocopy KK Sebanyak 2(dua) Lembar*" }}</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="bg-white p-3 rounded-3 border h-100 shadow-2xs">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-1.5 small mb-0">
+                                                <span class="badge rounded-circle p-1" style="background:#F0FDFA;color:#0F766E;"><i class="bi bi-book-half"></i></span>
+                                                SD Islam Al-Azhar Cairo
+                                            </label>
+                                            <div class="form-check form-switch mb-0">
+                                                <input class="form-check-input" type="checkbox" name="req_sd_active" id="req_sd_active" value="1" {{ ($settings['req_sd_active'] ?? '1') == '1' ? 'checked' : '' }}>
+                                                <label class="form-check-label small fw-semibold" for="req_sd_active" style="font-size:0.75rem;">Aktif di Web</label>
+                                            </div>
+                                        </div>
+                                        <textarea class="form-control font-monospace small" rows="6" name="req_sd" placeholder="Membayar Uang Pendaftaran Sebesar Rp.300.000,-*&#10;Mengisi Formulir Pendaftaran*&#10;Menyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*&#10;Fotocopy Raport TK B Bagi Murid TK yang Telah di Legalisir&#10;Menyerahkan Pas Foto Berwarna Ukuran 3 X 4 Sebanyak 5 Lembar*&#10;Menyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*&#10;Menyerahkan Fotocopy KK Sebanyak 2(dua) Lembar*">{{ $settings['req_sd'] ?? "Membayar Uang Pendaftaran Sebesar Rp.300.000,-*\nMengisi Formulir Pendaftaran*\nMenyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*\nFotocopy Raport TK B Bagi Murid TK yang Telah di Legalisir\nMenyerahkan Pas Foto Berwarna Ukuran 3 X 4 Sebanyak 5 Lembar*\nMenyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*\nMenyerahkan Fotocopy KK Sebanyak 2(dua) Lembar*" }}</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="bg-white p-3 rounded-3 border h-100 shadow-2xs">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-1.5 small mb-0">
+                                                <span class="badge rounded-circle p-1" style="background:#EFF6FF;color:#1D4ED8;"><i class="bi bi-mortarboard-fill"></i></span>
+                                                SMP Islam Al-Azhar Cairo
+                                            </label>
+                                            <div class="form-check form-switch mb-0">
+                                                <input class="form-check-input" type="checkbox" name="req_smp_active" id="req_smp_active" value="1" {{ ($settings['req_smp_active'] ?? '1') == '1' ? 'checked' : '' }}>
+                                                <label class="form-check-label small fw-semibold" for="req_smp_active" style="font-size:0.75rem;">Aktif di Web</label>
+                                            </div>
+                                        </div>
+                                        <textarea class="form-control font-monospace small" rows="6" name="req_smp" placeholder="Membayar Uang Pendaftaran Sebesar Rp.300.000,-*&#10;Mengisi Formulir Pendaftaran*&#10;Menyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*&#10;Fotocopy SKHUN (Syarat Keterangan Hasil Ujian Nasional) 2(Dua) Lembar&#10;Fotocopy Ijazah SD/MI, 2(Dua) Lembar yang Telah di Legalisir&#10;Fotocopy Nilai Rapor Kelas IV, V, dan VI SD/MI (Semester 1 dan 2), 1 (Satu) Rangkap yang Telah di Legalisir&#10;Menyerahkan Pas Foto (Berwarna Terbaru) Ukuran 3 X 4 Sebanyak 5 Lembar*&#10;Menyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*&#10;Menyerahkan Fotocopy Kartu Keluarga (KK) Sebanyak 2(dua) Lembar*&#10;NISN, Wajib diisi*">{{ $settings['req_smp'] ?? "Membayar Uang Pendaftaran Sebesar Rp.300.000,-*\nMengisi Formulir Pendaftaran*\nMenyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*\nFotocopy SKHUN (Syarat Keterangan Hasil Ujian Nasional) 2(Dua) Lembar\nFotocopy Ijazah SD/MI, 2(Dua) Lembar yang Telah di Legalisir\nFotocopy Nilai Rapor Kelas IV, V, dan VI SD/MI (Semester 1 dan 2), 1 (Satu) Rangkap yang Telah di Legalisir\nMenyerahkan Pas Foto (Berwarna Terbaru) Ukuran 3 X 4 Sebanyak 5 Lembar*\nMenyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*\nMenyerahkan Fotocopy Kartu Keluarga (KK) Sebanyak 2(dua) Lembar*\nNISN, Wajib diisi*" }}</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="bg-white p-3 rounded-3 border h-100 shadow-2xs">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-1.5 small mb-0">
+                                                <span class="badge rounded-circle p-1" style="background:#FFFBEB;color:#B45309;"><i class="bi bi-award-fill"></i></span>
+                                                SMA Islam Al-Azhar Cairo <span class="badge bg-secondary-subtle text-secondary ms-1" style="font-size:0.65rem;">Persiapan</span>
+                                            </label>
+                                            <div class="form-check form-switch mb-0">
+                                                <input class="form-check-input" type="checkbox" name="req_sma_active" id="req_sma_active" value="1" {{ ($settings['req_sma_active'] ?? '0') == '1' ? 'checked' : '' }}>
+                                                <label class="form-check-label small fw-semibold text-muted" for="req_sma_active" style="font-size:0.75rem;">Aktif di Web</label>
+                                            </div>
+                                        </div>
+                                        <textarea class="form-control font-monospace small" rows="6" name="req_sma" placeholder="Membayar Uang Pendaftaran Sebesar Rp.300.000,-*&#10;Mengisi Formulir Pendaftaran*&#10;Menyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*&#10;Fotocopy SKL / Ijazah SMP/MTs yang Telah di Legalisir 2(Dua) Lembar&#10;Fotocopy Nilai Rapor SMP/MTs Lengkap yang Telah di Legalisir 2(Dua) Lembar&#10;Menyerahkan Pas Foto (Berwarna Terbaru) Ukuran 3 X 4 Sebanyak 5 Lembar*&#10;Menyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*&#10;Menyerahkan Fotocopy Kartu Keluarga (KK) Sebanyak 2(dua) Lembar*&#10;NISN, Wajib diisi*">{{ $settings['req_sma'] ?? "Membayar Uang Pendaftaran Sebesar Rp.300.000,-*\nMengisi Formulir Pendaftaran*\nMenyerahkan Fotocopy Akta Kelahiran Sebanyak 2(Dua) lembar, dan Memperlihatkan Akta Kelahiran yang Asli*\nFotocopy SKL / Ijazah SMP/MTs yang Telah di Legalisir 2(Dua) Lembar\nFotocopy Nilai Rapor SMP/MTs Lengkap yang Telah di Legalisir 2(Dua) Lembar\nMenyerahkan Pas Foto (Berwarna Terbaru) Ukuran 3 X 4 Sebanyak 5 Lembar*\nMenyerahkan Fotocopy KTP Ayah & Ibu Sebanyak 2(Dua) Lembar*\nMenyerahkan Fotocopy Kartu Keluarga (KK) Sebanyak 2(dua) Lembar*\nNISN, Wajib diisi*" }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -175,10 +331,16 @@
 
                     <div class="col-12">
                         <div class="p-3 rounded-3" style="background:#FAF7FC;border:1px solid #ECE3F5;">
-                            <label class="form-label fw-bold text-dark d-flex align-items-center gap-2">
-                                <i class="bi bi-question-circle text-secondary"></i> Tanya Jawab (FAQ)
-                            </label>
-                            <textarea class="form-control" rows="5" name="info_faq" placeholder="Pertanyaan yang sering ditanyakan orang tua siswa...">{{ $settings['info_faq'] ?? '' }}</textarea>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <label class="form-label fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-question-circle text-secondary"></i> Tanya Jawab (FAQ) - Catatan Singkat
+                                </label>
+                                <a href="javascript:void(0)" onclick="bootstrap.Tab.getOrCreateInstance(document.getElementById('faq-tab')).show()" class="btn btn-sm btn-outline-azhar rounded-pill px-3 py-1">
+                                    <i class="bi bi-gear-fill me-1"></i> Buka Manajemen Interaktif FAQ
+                                </a>
+                            </div>
+                            <textarea class="form-control" rows="3" name="info_faq" placeholder="Catatan opsional FAQ...">{{ $settings['info_faq'] ?? '' }}</textarea>
+                            <small class="text-muted mt-1 d-block"><i class="bi bi-info-circle me-1"></i>Daftar pertanyaan & jawaban FAQ kini dikelola secara interaktif (Tambah/Edit/Hapus) melalui tab <strong>Kelola FAQ</strong> di atas.</small>
                         </div>
                     </div>
                 </div>
@@ -388,6 +550,97 @@
                 @endif
             </div>
         </div>
+
+        <!-- TAB 7: KELOLA FAQ -->
+        <div class="tab-pane fade" id="faq-content" role="tabpanel">
+            <div class="card border-0 rounded-4 shadow-sm p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom flex-wrap gap-2">
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
+                            <i class="bi bi-question-diamond-fill text-azhar"></i> Manajemen Pertanyaan Umum (FAQ)
+                        </h5>
+                        <small class="text-muted">Kelola daftar tanya jawab yang tampil pada halaman <code>/faq</code> secara dinamis dan interaktif</small>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('info.faq') }}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-3 px-3">
+                            <i class="bi bi-eye me-1"></i> Lihat Halaman FAQ
+                        </a>
+                        <button type="button" class="btn btn-sm btn-azhar rounded-3 px-3 shadow-xs" data-bs-toggle="modal" data-bs-target="#modalAddFaq">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah FAQ Baru
+                        </button>
+                    </div>
+                </div>
+
+                @if($faqs->isEmpty())
+                    <div class="text-center py-5 rounded-4 p-4" style="background:#FAF7FC;border:1px dashed #D8B4FE;">
+                        <i class="bi bi-patch-question display-4 text-muted opacity-50 mb-3 d-block"></i>
+                        <h6 class="fw-bold text-dark">Belum ada daftar FAQ</h6>
+                        <p class="text-muted small mb-3">Tambahkan pertanyaan yang sering diajukan oleh calon wali murid agar mudah ditemukan di web.</p>
+                        <button type="button" class="btn btn-sm btn-azhar rounded-pill px-3 py-2" data-bs-toggle="modal" data-bs-target="#modalAddFaq">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah Pertanyaan Pertama
+                        </button>
+                    </div>
+                @else
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light text-muted small text-uppercase">
+                                <tr>
+                                    <th style="width: 50px;">Urut</th>
+                                    <th style="width: 140px;">Kategori</th>
+                                    <th>Pertanyaan & Jawaban</th>
+                                    <th style="width: 110px;" class="text-center">Status</th>
+                                    <th style="width: 120px;" class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($faqs as $f)
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-light text-dark border px-2 py-1 font-monospace">{{ $f->sort_order }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge rounded-pill bg-light text-dark border px-2.5 py-1 fw-medium">{{ $f->category }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark mb-1 d-flex align-items-center gap-1.5">
+                                                <i class="bi bi-question-circle text-primary flex-shrink-0"></i>
+                                                <span>{{ $f->question }}</span>
+                                            </div>
+                                            <div class="small text-secondary text-truncate" style="max-width: 520px;">
+                                                {{ Str::limit($f->answer, 110) }}
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            @if($f->is_active)
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill">
+                                                    <i class="bi bi-check-circle me-0.5"></i> Aktif
+                                                </span>
+                                            @else
+                                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 rounded-pill">
+                                                    Nonaktif
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="d-inline-flex gap-1">
+                                                <button type="button" class="btn btn-sm btn-outline-primary rounded-2 px-2" title="Edit FAQ"
+                                                    onclick="editFaq({{ json_encode($f) }})">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-2 px-2" title="Hapus FAQ"
+                                                    onclick="deleteFaq('{{ route('admin.faqs.destroy', $f) }}', '{{ addslashes($f->question) }}')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+            </div>
+        </div>
     </div>
 
     <div class="d-flex justify-content-end mt-4 mb-4">
@@ -399,6 +652,11 @@
 
 <!-- Form Hapus Tersembunyi (Anti Form Nesting) -->
 <form id="deleteSliderForm" method="POST" style="display:none;">
+    @csrf
+    @method('DELETE')
+</form>
+
+<form id="deleteFaqForm" method="POST" style="display:none;">
     @csrf
     @method('DELETE')
 </form>
@@ -489,6 +747,101 @@
     </div>
 </div>
 
+<!-- Modal Tambah FAQ -->
+<div class="modal fade" id="modalAddFaq" tabindex="-1" aria-labelledby="modalAddFaqLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form method="POST" action="{{ route('admin.faqs.save') }}" class="modal-content rounded-4 border-0 shadow">
+            @csrf
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="modalAddFaqLabel"><i class="bi bi-plus-circle text-azhar me-1"></i> Tambah Pertanyaan FAQ Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Kategori FAQ <span class="text-danger">*</span></label>
+                        <input type="text" name="category" class="form-control" list="faqCategoriesList" placeholder="Pilih atau ketik kategori baru (misal: Pendaftaran, Observasi, Biaya)" required value="Pendaftaran">
+                        <datalist id="faqCategoriesList">
+                            <option value="Pendaftaran">
+                            <option value="Observasi & Syarat">
+                            <option value="Aturan Usia">
+                            <option value="Biaya & Pembayaran">
+                            <option value="Fasilitas & Program">
+                            <option value="Umum">
+                        </datalist>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Urutan Tampil</label>
+                        <input type="number" name="sort_order" class="form-control" value="{{ ($faqs->max('sort_order') ?? 0) + 1 }}" min="0" max="999">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Pertanyaan (Question) <span class="text-danger">*</span></label>
+                        <input type="text" name="question" class="form-control" placeholder="Contoh: Apakah bisa mendaftar jika belum cukup umur?" required maxlength="255">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Jawaban (Answer) <span class="text-danger">*</span></label>
+                        <textarea name="answer" rows="5" class="form-control" placeholder="Tuliskan jawaban yang jelas dan informatif bagi orang tua..." required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="is_active" id="add_faq_active" value="1" checked>
+                            <label class="form-check-label fw-semibold" for="add_faq_active">Aktifkan & Tampilkan di Halaman FAQ</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-azhar rounded-3 px-4"><i class="bi bi-save me-1"></i> Simpan FAQ</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit FAQ -->
+<div class="modal fade" id="modalEditFaq" tabindex="-1" aria-labelledby="modalEditFaqLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form method="POST" action="{{ route('admin.faqs.save') }}" class="modal-content rounded-4 border-0 shadow">
+            @csrf
+            <input type="hidden" name="id" id="edit_faq_id">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="modalEditFaqLabel"><i class="bi bi-pencil-square text-azhar me-1"></i> Edit Pertanyaan FAQ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-3">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Kategori FAQ <span class="text-danger">*</span></label>
+                        <input type="text" name="category" id="edit_faq_category" class="form-control" list="faqCategoriesList" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Urutan Tampil</label>
+                        <input type="number" name="sort_order" id="edit_faq_sort" class="form-control" min="0" max="999">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Pertanyaan (Question) <span class="text-danger">*</span></label>
+                        <input type="text" name="question" id="edit_faq_question" class="form-control" required maxlength="255">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Jawaban (Answer) <span class="text-danger">*</span></label>
+                        <textarea name="answer" id="edit_faq_answer" rows="5" class="form-control" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="is_active" id="edit_faq_active" value="1">
+                            <label class="form-check-label fw-semibold" for="edit_faq_active">Aktifkan & Tampilkan di Halaman FAQ</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top-0 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-azhar rounded-3 px-4"><i class="bi bi-save me-1"></i> Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 @push('scripts')
 <script>
 function toggleWaToken(driver) {
@@ -513,6 +866,26 @@ function editSlider(item) {
 function deleteSlider(url, caption) {
     if (confirm('Apakah Anda yakin ingin menghapus foto slider "' + caption + '"?')) {
         const form = document.getElementById('deleteSliderForm');
+        form.action = url;
+        form.submit();
+    }
+}
+
+function editFaq(item) {
+    document.getElementById('edit_faq_id').value = item.id;
+    document.getElementById('edit_faq_category').value = item.category || 'Umum';
+    document.getElementById('edit_faq_question').value = item.question || '';
+    document.getElementById('edit_faq_answer').value = item.answer || '';
+    document.getElementById('edit_faq_sort').value = item.sort_order;
+    document.getElementById('edit_faq_active').checked = !!item.is_active;
+
+    const modal = new bootstrap.Modal(document.getElementById('modalEditFaq'));
+    modal.show();
+}
+
+function deleteFaq(url, question) {
+    if (confirm('Apakah Anda yakin ingin menghapus FAQ:\n"' + question + '"?')) {
+        const form = document.getElementById('deleteFaqForm');
         form.action = url;
         form.submit();
     }

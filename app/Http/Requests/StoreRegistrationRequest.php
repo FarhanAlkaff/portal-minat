@@ -2,12 +2,22 @@
 
 namespace App\Http\Requests;
 
+use App\Services\PhoneNormalizer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class StoreRegistrationRequest extends FormRequest
 {
     public function authorize(): bool { return true; }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'phone' => PhoneNormalizer::toStoredIndonesianSubscriber($this->input('phone')),
+            'father_phone' => PhoneNormalizer::toStoredIndonesianSubscriber($this->input('father_phone')),
+            'mother_phone' => PhoneNormalizer::toStoredIndonesianSubscriber($this->input('mother_phone')),
+        ]);
+    }
 
     public function rules(): array
     {
@@ -27,7 +37,7 @@ class StoreRegistrationRequest extends FormRequest
             'family_status' => ['required', 'string', 'max:30'],
             'child_order' => ['required', 'integer', 'min:1', 'max:20'],
             'address' => ['required', 'string', 'max:1000'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', 'max:13', 'regex:/^[1-9][0-9]{7,12}$/'],
             'previous_school' => ['nullable', 'string', 'max:191'],
 
             'father_name' => ['required', 'string', 'max:191'],
@@ -35,8 +45,8 @@ class StoreRegistrationRequest extends FormRequest
             'grandfather_name' => ['required', 'string', 'max:191'],
             'father_job' => ['nullable', 'string', 'max:100'],
             'mother_job' => ['nullable', 'string', 'max:100'],
-            'father_phone' => ['nullable', 'string', 'max:25'],
-            'mother_phone' => ['nullable', 'string', 'max:25'],
+            'father_phone' => ['nullable', 'string', 'max:13', 'regex:/^[1-9][0-9]{7,12}$/'],
+            'mother_phone' => ['nullable', 'string', 'max:13', 'regex:/^[1-9][0-9]{7,12}$/'],
 
             'agreement' => ['accepted'],
         ];
@@ -54,6 +64,18 @@ class StoreRegistrationRequest extends FormRequest
             'father_name' => 'nama ayah',
             'mother_name' => 'nama ibu',
             'grandfather_name' => 'nama kakek dari ayah',
+            'phone' => 'no. telp / HP',
+            'father_phone' => 'HP ayah',
+            'mother_phone' => 'HP ibu',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone.regex' => 'No. Telp / HP tidak valid. Masukkan nomor Indonesia (mis. 081234567890), minimal 8 angka dan maksimal 13 angka setelah 0/+62 (maks. 15 digit E.164).',
+            'father_phone.regex' => 'HP Ayah tidak valid. Masukkan nomor Indonesia (mis. 081234567890), minimal 8 angka dan maksimal 13 angka setelah 0/+62 (maks. 15 digit E.164).',
+            'mother_phone.regex' => 'HP Ibu tidak valid. Masukkan nomor Indonesia (mis. 081234567890), minimal 8 angka dan maksimal 13 angka setelah 0/+62 (maks. 15 digit E.164).',
         ];
     }
 }

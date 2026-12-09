@@ -8,8 +8,28 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(Request $request)
     {
+        if (Auth::check()) {
+            $lastActivity = session('admin_last_activity');
+            $isTimeout = $lastActivity && (now()->timestamp - $lastActivity) > \App\Http\Middleware\AdminInactivityTimeout::TIMEOUT_SECONDS;
+
+            if ($request->has('relogin') || $request->has('logout') || $isTimeout) {
+                $user = Auth::user();
+                if ($user && $isTimeout) {
+                    \App\Services\AuditLogger::log("Sesi admin {$user->email} berakhir otomatis karena tidak aktif selama 30 menit.");
+                }
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                $warning = $isTimeout ? 'Sesi Anda telah berakhir karena tidak ada aktivitas selama 30 menit. Silakan login kembali.' : null;
+                return view('admin.auth.login', compact('warning'));
+            }
+
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('admin.auth.login');
     }
 

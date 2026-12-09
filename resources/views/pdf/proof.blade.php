@@ -1,145 +1,494 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
-    <title>Bukti Pendaftaran {{ $reg->registration_number }}</title>
+    <title>Bukti Pendaftaran - {{ $reg->registration_number }}</title>
     <style>
-        @page { margin: 30px 40px; }
-        body { font-family: DejaVu Sans, sans-serif; font-size: 10.5px; color: #1a2a22; line-height: 1.45; }
-        .wrap { border: 1.5px solid #cfc3a0; padding: 18px 20px; border-radius: 4px; }
+        @page {
+            margin: 20px 26px 18px 26px;
+        }
 
-        /* HEADER */
-        .header-tbl { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
-        .header-tbl td { vertical-align: middle; padding: 0; }
-        .logo-cell { width: 60px; }
-        .logo-cell .logo-box { width: 52px; height: 52px; background: #faf6ec; border: 1.5px solid #c9a24b; border-radius: 50%; text-align: center; line-height: 52px; font-weight: bold; color: #0f5f3a; font-size: 15px; font-family: 'Fraunces', serif; }
-        .title-cell h1 { color: #0f5f3a; margin: 0; font-size: 17px; letter-spacing: .03em; }
-        .title-cell .subtitle { color: #666; font-size: 10.5px; margin-top: 2px; }
-        .qr-cell { width: 90px; text-align: right; }
-        .qr-cell img { width: 78px; height: 78px; border: 1px solid #eee; padding: 3px; background: #fff; }
-        .divider { border: none; border-top: 2px solid #0f5f3a; margin: 8px 0 14px 0; }
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 9.5px;
+            color: #241D2B;
+            line-height: 1.38;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrap {
+            border: 1.5px solid #D8B4FE;
+            padding: 14px 18px;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        /* HEADER KOP */
+        .header-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2px;
+        }
+
+        .header-tbl td {
+            vertical-align: middle;
+            padding: 0;
+        }
+
+        .logo-cell {
+            width: 56px;
+            text-align: left;
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+            background: #F3E8FF;
+            border: 1.5px solid #9333EA;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 48px;
+            font-weight: bold;
+            color: #6B2D8C;
+            font-size: 15px;
+        }
+
+        .title-cell {
+            padding-left: 10px !important;
+        }
+
+        .title-cell h1 {
+            color: #3A154F;
+            margin: 0;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+
+        .title-cell .doc-type {
+            color: #6B2D8C;
+            font-size: 10.5px;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            margin-top: 2px;
+        }
+
+        .title-cell .sub-meta {
+            color: #6B7280;
+            font-size: 8.5px;
+            margin-top: 2px;
+        }
+
+        .qr-cell {
+            width: 74px;
+            text-align: right;
+        }
+
+        .qr-box {
+            display: inline-block;
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 64px;
+            height: 64px;
+            border: 1px solid #D8B4FE;
+            padding: 2px;
+            background: #ffffff;
+            border-radius: 4px;
+        }
+
+        .qr-lbl {
+            font-size: 7.5px;
+            color: #6B7280;
+            margin-top: 1px;
+            text-align: center;
+        }
+
+        /* HEADER DIVIDER */
+        .header-divider {
+            border: none;
+            border-top: 2px solid #3A154F;
+            margin: 6px 0 8px 0;
+        }
 
         /* SUMMARY BOX */
-        .summary { background: #faf6ec; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
-        .summary table { width: 100%; border-collapse: collapse; }
-        .summary td { padding: 3px 4px; vertical-align: top; font-size: 10.5px; }
-        .summary .lbl { color: #666; width: 22%; }
-        .summary .val { font-weight: bold; color: #0f5f3a; width: 28%; }
-        .status-pill { display: inline-block; background: #0f5f3a; color: #fff; padding: 3px 12px; border-radius: 999px; font-size: 10px; font-weight: bold; }
+        .summary-box {
+            background: #FAF7FD;
+            border: 1px solid #E4DCF2;
+            border-radius: 6px;
+            padding: 7px 12px;
+            margin-bottom: 8px;
+        }
 
-        /* SECTIONS */
-        h2.section { color: #0f5f3a; font-size: 12px; margin: 14px 0 6px 0; padding-bottom: 3px; border-bottom: 1px solid #c9a24b; letter-spacing: .02em; }
-        .data-tbl { width: 100%; border-collapse: collapse; }
-        .data-tbl td { padding: 4px 5px; vertical-align: top; font-size: 10.5px; }
-        .data-tbl .lbl { color: #555; width: 20%; }
-        .data-tbl .val { width: 30%; }
+        .summary-header-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 1px dashed #D8B4FE;
+            padding-bottom: 4px;
+            margin-bottom: 5px;
+        }
 
-        /* SIGNATURE */
-        .signature-tbl { width: 100%; margin-top: 40px; border-collapse: collapse; }
-        .signature-tbl td { width: 50%; text-align: left; vertical-align: top; padding: 0 10px; font-size: 10.5px; }
-        .signature-tbl .space { height: 60px; }
-        .signature-tbl .line { border-top: 1px solid #333; padding-top: 4px; font-weight: bold; }
+        .reg-num-lbl {
+            font-size: 8px;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .reg-num-val {
+            font-size: 13px;
+            font-weight: bold;
+            color: #3A154F;
+            letter-spacing: 0.03em;
+        }
+
+        .status-pill {
+            display: inline-block;
+            background: #6B2D8C;
+            color: #ffffff;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+        }
+
+        .summary-grid-tbl {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .summary-grid-tbl td {
+            padding: 2px 3px;
+            vertical-align: top;
+            font-size: 9px;
+        }
+
+        .summary-lbl {
+            color: #555260;
+            width: 20%;
+        }
+
+        .summary-val {
+            font-weight: bold;
+            color: #241D2B;
+            width: 30%;
+        }
+
+        /* SECTION TITLE */
+        .sec-bar {
+            background: #F4EEFB;
+            border-left: 3.5px solid #6B2D8C;
+            padding: 3px 8px;
+            font-size: 9.5px;
+            font-weight: bold;
+            color: #3A154F;
+            letter-spacing: 0.04em;
+            margin: 8px 0 4px 0;
+        }
+
+        /* DATA TABLE */
+        .data-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2px;
+        }
+
+        .data-tbl td {
+            padding: 3px 5px;
+            vertical-align: top;
+            font-size: 9px;
+            border-bottom: 0.5px solid #F1ECF8;
+        }
+
+        .data-tbl tr:last-child td {
+            border-bottom: none;
+        }
+
+        .lbl-col {
+            color: #5A5565;
+            width: 19%;
+        }
+
+        .val-col {
+            width: 31%;
+            color: #1F1626;
+        }
+
+        .val-col strong {
+            color: #3A154F;
+        }
+
+        /* NOTICE BOX */
+        .notice-box {
+            background: #FCFAFF;
+            border: 1px solid #ECE4F7;
+            border-left: 3px solid #6B2D8C;
+            border-radius: 4px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 8px;
+            color: #4C4656;
+            line-height: 1.35;
+        }
+
+        .notice-title {
+            font-weight: bold;
+            color: #3A154F;
+            margin-bottom: 2px;
+        }
+
+        .notice-list {
+            margin: 0;
+            padding-left: 14px;
+        }
+
+        .notice-list li {
+            margin-bottom: 1px;
+        }
+
+        /* SIGNATURE TABLE */
+        .signature-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .signature-tbl td {
+            width: 50%;
+            vertical-align: top;
+            font-size: 9px;
+            padding: 0 4px;
+        }
+
+        .sig-space {
+            height: 42px;
+        }
+
+        .sig-line {
+            border-top: 1px solid #3A154F;
+            padding-top: 3px;
+            font-weight: bold;
+            color: #241D2B;
+            width: 195px;
+        }
+
+        .sig-sub {
+            font-size: 8px;
+            color: #6B7280;
+            margin-top: 1px;
+        }
 
         /* FOOTER */
-        .foot { position: fixed; bottom: -10px; left: 0; right: 0; text-align: center; font-size: 8.5px; color: #888; }
+        .foot {
+            position: fixed;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 7.5px;
+            color: #8C8696;
+            border-top: 0.5px solid #E8E0F2;
+            padding-top: 2px;
+        }
     </style>
 </head>
-<body>
-<div class="wrap">
-    @php $logo = \App\Models\InformationSetting::get('logo_path'); @endphp
-    <table class="header-tbl">
-        <tr>
-            <td class="logo-cell">
-                @if($logo && file_exists(public_path($logo)))
-                    <img src="{{ public_path($logo) }}" style="width:52px;height:52px;object-fit:contain;">
-                @else
-                    <div class="logo-box">AZ</div>
-                @endif
-            </td>
-            <td class="title-cell">
-                <h1>AL-AZHAR CAIRO PALEMBANG</h1>
-                <div class="subtitle">BUKTI PENDAFTARAN MURID BARU · PORMIN (Portal Minat)</div>
-            </td>
-            <td class="qr-cell"><img src="data:image/svg+xml;base64,{{ $qr }}"></td>
-        </tr>
-    </table>
-    <hr class="divider">
 
-    <div class="summary">
-        <table>
+<body>
+    <div class="wrap">
+        @php
+            $logo = \App\Models\InformationSetting::get('logo_path');
+            $contactAddress = \App\Models\InformationSetting::get('contact_address') ?? 'Jl. Jend. Sudirman KM. 3, Palembang';
+            $cleanAddress = trim(strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $contactAddress)));
+        @endphp
+
+        <!-- HEADER KOP SURAT -->
+        <table class="header-tbl">
             <tr>
-                <td class="lbl">Nomor Pendaftaran</td><td class="val">{{ $reg->registration_number }}</td>
-                <td class="lbl">Tahun Ajaran</td><td class="val">{{ $reg->academicYear->name }}</td>
+                <td class="logo-cell">
+                    @if($logo && file_exists(public_path($logo)))
+                        <img src="{{ public_path($logo) }}" style="width:48px;height:48px;object-fit:contain;">
+                    @else
+                        <div class="logo-box">AZ</div>
+                    @endif
+                </td>
+                <td class="title-cell">
+                    <h1>AL-AZHAR CAIRO PALEMBANG</h1>
+                    <div class="doc-type">BUKTI PENDAFTARAN CALON MURID BARU</div>
+                    <div class="sub-meta">Portal Minat (PORMIN) · {{ $reg->campus?->name ?? 'Kampus Al-Azhar Cairo' }} ·
+                        TA {{ $reg->academicYear?->name ?? '-' }}</div>
+                </td>
+                <td class="qr-cell">
+                    <div class="qr-box">
+                        <img src="data:image/svg+xml;base64,{{ $qr }}">
+                        <div class="qr-lbl">Scan Validasi</div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <hr class="header-divider">
+
+        <!-- SUMMARY CARD (NOMOR PENDAFTARAN & STATUS) -->
+        <div class="summary-box">
+            <table class="summary-header-tbl">
+                <tr>
+                    <td>
+                        <div class="reg-num-lbl">Nomor Registrasi Pendaftaran</div>
+                        <div class="reg-num-val">{{ $reg->registration_number }}</div>
+                    </td>
+                    <td style="text-align:right; vertical-align:middle;">
+                        <span class="status-pill">{{ $reg->status }}</span>
+                        @if($reg->age_validation_status === 'Belum Cukup Umur')
+                            <span style="display:inline-block; background:#FEF3C7; color:#92400E; border:1px solid #F59E0B; padding:2px 8px; border-radius:10px; font-size:8px; font-weight:bold; margin-left:4px;">
+                                Belum Cukup Umur
+                            </span>
+                        @endif
+                    </td>
+                </tr>
+            </table>
+            <table class="summary-grid-tbl">
+                <tr>
+                    <td class="summary-lbl">Tanggal Daftar</td>
+                    <td class="summary-val">
+                        {{ ($reg->registered_at ?? $reg->created_at)?->translatedFormat('d F Y H:i') }} WIB
+                    </td>
+                    <td class="summary-lbl">Tahun Ajaran</td>
+                    <td class="summary-val">{{ $reg->academicYear?->name ?? '-' }}</td>
+                </tr>
+                <tr>
+                    <td class="summary-lbl">Grade / Jenjang</td>
+                    <td class="summary-val">{{ $reg->grade?->code }} — {{ $reg->grade?->name }}</td>
+                    <td class="summary-lbl">Pilihan Kampus</td>
+                    <td class="summary-val">{{ $reg->campus?->name ?? '-' }}</td>
+                </tr>
+                <tr>
+                    <td class="summary-lbl">Kategori Murid</td>
+                    <td class="summary-val">{{ $reg->category?->name ?? 'Siswa Baru' }}</td>
+                    <td class="summary-lbl">Usia per 01 Juli</td>
+                    <td class="summary-val">{{ $reg->age_years }} Th {{ $reg->age_months }} Bl {{ $reg->age_days }} Hr
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SEKSI DATA CALON MURID -->
+        <div class="sec-bar">DATA CALON MURID</div>
+        <table class="data-tbl">
+            <tr>
+                <td class="lbl-col">Nama Lengkap</td>
+                <td class="val-col"><strong>{{ $reg->full_name }}</strong></td>
+                <td class="lbl-col">Nama Panggilan</td>
+                <td class="val-col">{{ $reg->nickname ?: '-' }}</td>
             </tr>
             <tr>
-                <td class="lbl">Tanggal Pendaftaran</td><td class="val">{{ $reg->registered_at?->translatedFormat('d F Y H:i') }}</td>
-                <td class="lbl">Grade</td><td class="val">{{ $reg->grade->code }} — {{ $reg->grade->name }}</td>
+                <td class="lbl-col">Jenis Kelamin</td>
+                <td class="val-col">
+                    {{ $reg->gender === 'L' ? 'Laki-Laki' : ($reg->gender === 'P' ? 'Perempuan' : $reg->gender) }}
+                </td>
+                <td class="lbl-col">NISN</td>
+                <td class="val-col">{{ $reg->nisn ?: '-' }}</td>
             </tr>
             <tr>
-                <td class="lbl">Kampus</td><td class="val" style="font-weight:normal;">{{ $reg->campus->name }}</td>
-                <td class="lbl">Kategori</td><td class="val" style="font-weight:normal;">{{ $reg->category->name }}</td>
+                <td class="lbl-col">Tempat, Tgl Lahir</td>
+                <td class="val-col">{{ $reg->birth_place }},
+                    {{ \Carbon\Carbon::parse($reg->birth_date)->translatedFormat('d F Y') }}
+                </td>
+                <td class="lbl-col">Usia saat Masuk</td>
+                <td class="val-col">{{ $reg->age_years }} Tahun {{ $reg->age_months }} Bulan {{ $reg->age_days }} Hari
+                </td>
             </tr>
             <tr>
-                <td class="lbl">Status</td>
-                <td colspan="3"><span class="status-pill">{{ $reg->status }}</span></td>
+                <td class="lbl-col">Status Keluarga</td>
+                <td class="val-col">{{ $reg->family_status ?: '-' }}</td>
+                <td class="lbl-col">Anak Ke-</td>
+                <td class="val-col">{{ $reg->child_order ? 'Anak ke-' . $reg->child_order : '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl-col">Asal Sekolah</td>
+                <td class="val-col">{{ $reg->previous_school ?: '-' }}</td>
+                <td class="lbl-col">No. HP / WhatsApp</td>
+                <td class="val-col">{{ $reg->phone ?: '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl-col">Alamat Tinggal</td>
+                <td colspan="3" class="val-col" style="width:81%;">{{ $reg->address ?: '-' }}</td>
+            </tr>
+        </table>
+
+        <!-- SEKSI DATA ORANG TUA / WALI -->
+        <div class="sec-bar">DATA ORANG TUA / WALI</div>
+        <table class="data-tbl">
+            <tr>
+                <td class="lbl-col">Nama Ayah</td>
+                <td class="val-col"><strong>{{ $reg->father_name ?: '-' }}</strong></td>
+                <td class="lbl-col">Pekerjaan Ayah</td>
+                <td class="val-col">{{ $reg->father_job ?: '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl-col">No. HP Ayah</td>
+                <td class="val-col">{{ $reg->father_phone ?: '-' }}</td>
+                <td class="lbl-col">Kakek dari Ayah</td>
+                <td class="val-col">{{ $reg->grandfather_name ?: '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl-col">Nama Ibu</td>
+                <td class="val-col"><strong>{{ $reg->mother_name ?: '-' }}</strong></td>
+                <td class="lbl-col">Pekerjaan Ibu</td>
+                <td class="val-col">{{ $reg->mother_job ?: '-' }}</td>
+            </tr>
+            <tr>
+                <td class="lbl-col">No. HP Ibu</td>
+                <td class="val-col">{{ $reg->mother_phone ?: '-' }}</td>
+                <td class="lbl-col">Kontak Email</td>
+                <td class="val-col">{{ $reg->parent_email ?: '-' }}</td>
+            </tr>
+        </table>
+
+        <!-- PETUNJUK RESMI -->
+        <div class="notice-box">
+            <div class="notice-title">Petunjuk & Ketentuan Penting:</div>
+            <ol class="notice-list">
+                <li>Bukti pendaftaran ini merupakan dokumen resmi verifikasi awal pendaftaran murid baru di sistem
+                    PORMIN.</li>
+                <li>Mohon mencetak dan membawa dokumen bukti ini beserta berkas persyaratan administrasi saat
+                    pelaksanaan observasi.</li>
+                <li>Keaslian dokumen dapat diverifikasi secara daring dengan memindai kode QR di pojok kanan atas.</li>
+            </ol>
+        </div>
+
+        <!-- TANDA TANGAN -->
+        <table class="signature-tbl">
+            <tr>
+                <td>
+                    Yang Menerima Pendaftaran,<br>
+                    <span class="sig-sub">Panitia Penerimaan Murid Baru (PMB)</span>
+                    <div class="sig-space"></div>
+                    <div class="sig-line">Administrasi Sekolah</div>
+                    <div class="sig-sub">Al-Azhar Cairo Palembang</div>
+                </td>
+                <td style="text-align:right;">
+                    <div style="display:inline-block; text-align:left;">
+                        Palembang, {{ now()->translatedFormat('d F Y') }}<br>
+                        <span class="sig-sub">Yang Mendaftar (Orang Tua / Wali),</span>
+                        <div class="sig-space"></div>
+                        <div class="sig-line">(&nbsp; ......................................... &nbsp;)</div>
+                        <div class="sig-sub">Tanda tangan & nama terang</div>
+                    </div>
+                </td>
             </tr>
         </table>
     </div>
 
-    <h2 class="section">Data Calon Murid</h2>
-    <table class="data-tbl">
-        <tr>
-            <td class="lbl">Nama Lengkap</td><td class="val"><b>{{ $reg->full_name }}</b></td>
-            <td class="lbl">Nama Panggilan</td><td class="val">{{ $reg->nickname }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Jenis Kelamin</td><td class="val">{{ $reg->gender === 'L' ? 'Laki-Laki' : 'Perempuan' }}</td>
-            <td class="lbl">NISN</td><td class="val">{{ $reg->nisn ?: '-' }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Tempat, Tgl Lahir</td>
-            <td class="val">{{ $reg->birth_place }},<br>{{ \Carbon\Carbon::parse($reg->birth_date)->translatedFormat('d F Y') }}</td>
-            <td class="lbl">Usia pada {{ \Carbon\Carbon::parse($reg->age_reference_date)->translatedFormat('d F Y') }}</td>
-            <td class="val">{{ $reg->age_years }} tahun<br>{{ $reg->age_months }} bulan {{ $reg->age_days }} hari</td>
-        </tr>
-        <tr>
-            <td class="lbl">Status Keluarga</td><td class="val">{{ $reg->family_status }}</td>
-            <td class="lbl">Anak Ke-</td><td class="val">{{ $reg->child_order }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Alamat</td><td colspan="3">{{ $reg->address }}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Asal Sekolah</td><td class="val">{{ $reg->previous_school ?: '-' }}</td>
-            <td class="lbl">No. HP</td><td class="val">{{ $reg->phone }}</td>
-        </tr>
-    </table>
-
-    <h2 class="section">Data Orang Tua / Wali</h2>
-    <table class="data-tbl">
-        <tr><td class="lbl">Ayah</td><td class="val">{{ $reg->father_name }}</td><td class="lbl">Pekerjaan Ayah</td><td class="val">{{ $reg->father_job ?: '-' }}</td></tr>
-        <tr><td class="lbl">Ibu</td><td class="val">{{ $reg->mother_name }}</td><td class="lbl">Pekerjaan Ibu</td><td class="val">{{ $reg->mother_job ?: '-' }}</td></tr>
-        <tr><td class="lbl">Kakek Dari Ayah</td><td colspan="3">{{ $reg->grandfather_name }}</td></tr>
-        <tr><td class="lbl">HP Ayah</td><td class="val">{{ $reg->father_phone ?: '-' }}</td><td class="lbl">HP Ibu</td><td class="val">{{ $reg->mother_phone ?: '-' }}</td></tr>
-    </table>
-
-    <table class="signature-tbl">
-        <tr>
-            <td>Yang menerima pendaftaran,</td>
-            <td style="text-align:right;">Palembang, {{ now()->translatedFormat('d M Y') }}<br>Yang Mendaftar,</td>
-        </tr>
-        <tr><td class="space"></td><td class="space"></td></tr>
-        <tr>
-            <td><div style="border-top:1px solid #333;width:220px;padding-top:4px;font-weight:bold;">Administrasi</div></td>
-            <td style="text-align:right;">
-                <table style="margin-left:auto;"><tr><td style="border-top:1px solid #333;width:220px;padding-top:4px;font-weight:bold;text-align:left;">Nama Orangtua/Wali</td></tr></table>
-            </td>
-        </tr>
-    </table>
-</div>
-
-<div class="foot">
-    Dokumen ini dihasilkan sistem PORMIN · {{ now()->translatedFormat('d F Y H:i') }} · Verifikasi: {{ url('/verify/'.$reg->verification_token) }}
-</div>
+    <!-- FOOTER -->
+    <div class="foot">
+        Dokumen Resmi PORMIN Al-Azhar Cairo Palembang · Dicetak: {{ now()->translatedFormat('d F Y H:i') }} WIB ·
+        Verifikasi: {{ url('/verify/' . $reg->verification_token) }}
+    </div>
 </body>
+
 </html>

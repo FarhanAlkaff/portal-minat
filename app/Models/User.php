@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Grade::class, 'grade_user')->orderBy('sort_order');
     }
 
+    public function assignedGrades()
+    {
+        return $this->grades();
+    }
+
     public function isSuperAdmin(): bool
     {
         return $this->role === 'super_admin';

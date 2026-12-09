@@ -12,9 +12,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('academic_year_id')->constrained()->cascadeOnDelete();
             $table->foreignId('grade_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('campus_id')->nullable()->constrained()->cascadeOnDelete();
             $table->unsignedInteger('last_sequence')->default(0);
             $table->timestamps();
-            $table->unique(['academic_year_id', 'grade_id'], 'uniq_sequence_year_grade');
+            $table->unique(['academic_year_id', 'grade_id', 'campus_id'], 'uniq_sequence_year_grade_campus');
         });
     }
 

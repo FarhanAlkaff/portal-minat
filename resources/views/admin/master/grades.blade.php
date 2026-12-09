@@ -49,7 +49,12 @@
                         @if($g->description)
                             <div class="text-muted small text-truncate" style="max-width:280px;">{{ $g->description }}</div>
                         @endif
-                        <div class="text-muted" style="font-size:0.7rem;">Urutan tampil: #{{ $g->sort_order }}</div>
+                        <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
+                            <span class="text-muted" style="font-size:0.7rem;">Urutan: #{{ $g->sort_order }}</span>
+                            <span class="badge bg-light text-dark border font-monospace" style="font-size:0.68rem;">
+                                <i class="bi bi-hash text-purple me-0.5"></i>NIS: {{ $g->nis_format ?: 'PS{YY}-{CAMPUS}-{SEQ}' }}
+                            </span>
+                        </div>
                     </td>
                     <td>
                         @if($g->ageRule)
@@ -82,6 +87,7 @@
                             @csrf
                             <input type="hidden" name="id" value="{{ $g->id }}">
                             <input type="hidden" name="code" value="{{ $g->code }}">
+                            <input type="hidden" name="nis_format" value="{{ $g->nis_format }}">
                             <input type="hidden" name="name" value="{{ $g->name }}">
                             <input type="hidden" name="description" value="{{ $g->description }}">
                             <input type="hidden" name="sort_order" value="{{ $g->sort_order }}">
@@ -173,6 +179,14 @@
                     </div>
 
                     <div class="mb-3">
+                        <label class="form-label fw-semibold">Format Pembuatan NIS (PORSIS)</label>
+                        <input name="nis_format" id="modal_g_nis_format" class="form-control font-monospace" placeholder="Contoh: PS-{GRADE}-{YY}-{SEQ}" maxlength="60">
+                        <div class="form-text text-muted" style="font-size:0.72rem; line-height:1.45;">
+                            Variabel: <code>{YY}</code> (2 digit tahun), <code>{YYYY}</code> (4 digit), <code>{GRADE}</code> (kode jenjang), <code>{CAMPUS}</code> (ID kampus), <code>{SEQ}</code> (4 digit urut), <code>{SEQ3}</code> (3 digit urut). Kosongkan untuk default <code>PS{YY}-{CAMPUS}-{SEQ}</code>.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
                         <label class="form-label fw-semibold">Deskripsi Singkat</label>
                         <textarea name="description" id="modal_g_desc" rows="2" class="form-control" placeholder="Keterangan singkat tentang jenjang ini..."></textarea>
                     </div>
@@ -207,6 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function openAddGradeModal() {
     document.getElementById('modal_g_id').value = '';
     document.getElementById('modal_g_code').value = '';
+    document.getElementById('modal_g_nis_format').value = '';
     document.getElementById('modal_g_name').value = '';
     document.getElementById('modal_g_desc').value = '';
     document.getElementById('modal_g_sort').value = 0;
@@ -223,6 +238,7 @@ function openAddGradeModal() {
 function openEditGradeModal(g) {
     document.getElementById('modal_g_id').value = g.id;
     document.getElementById('modal_g_code').value = g.code;
+    document.getElementById('modal_g_nis_format').value = g.nis_format || '';
     document.getElementById('modal_g_name').value = g.name;
     document.getElementById('modal_g_desc').value = g.description || '';
     document.getElementById('modal_g_sort').value = g.sort_order || 0;

@@ -70,6 +70,11 @@ class AgeValidationService
             }
         }
 
+        $recommendedYear = null;
+        if (!$isEligible && $rule) {
+            $recommendedYear = $this->findRecommendedYear($birth, $grade, $rule);
+        }
+
         return [
             'reference_date' => $reference->toDateString(),
             'age_years' => $ageY,
@@ -79,6 +84,62 @@ class AgeValidationService
             'message' => $message,
             'min_age' => $this->fmtRule($rule, 'min'),
             'max_age' => $this->fmtRule($rule, 'max'),
+            'recommended_year' => $recommendedYear,
+        ];
+    }
+
+    private function findRecommendedYear(Carbon $birth, Grade $grade, $rule): ?array
+    {
+        $refMonth = $rule->reference_month ?? 7;
+        $refDay = $rule->reference_day ?? 1;
+
+        $minDays = $this->approxDays(
+            $rule->minimum_age_years ?? 0,
+            $rule->minimum_age_months ?? 0,
+            $rule->minimum_age_days ?? 0,
+        );
+        $maxDays = ($rule->maximum_age_years !== null || $rule->maximum_age_months !== null || $rule->maximum_age_days !== null)
+            ? $this->approxDays(
+                $rule->maximum_age_years ?? 0,
+                $rule->maximum_age_months ?? 0,
+                $rule->maximum_age_days ?? 0,
+            )
+            : PHP_INT_MAX;
+
+        // Cari di daftar tahun ajaran yang tersedia di database
+        $years = AcademicYear::orderBy('start_year')->get();
+        foreach ($years as $y) {
+            $ref = Carbon::create($y->start_year, $refMonth, $refDay)->startOfDay();
+            if ($birth->greaterThan($ref)) continue;
+
+            $diff = $birth->diff($ref);
+            $days = $this->approxDays($diff->y, $diff->m, $diff->d);
+
+            if ($days >= $minDays && $days <= $maxDays) {
+                return [
+                    'id' => $y->id,
+                    'name' => $y->name,
+                    'start_year' => $y->start_year,
+                    'age_years' => $diff->y,
+                    'age_months' => $diff->m,
+                ];
+            }
+        }
+
+        // Jika tahun ajaran belum ada di DB (misal masih jauh di masa depan), hitung estimasi tahun yang pas
+        $targetYear = $birth->year + ($rule->minimum_age_years ?? 0);
+        $testRef = Carbon::create($targetYear, $refMonth, $refDay)->startOfDay();
+        if ($birth->diff($testRef)->y < ($rule->minimum_age_years ?? 0)) {
+            $targetYear++;
+        }
+        $nextYear = $targetYear + 1;
+
+        return [
+            'id' => null,
+            'name' => "{$targetYear}/{$nextYear}",
+            'start_year' => $targetYear,
+            'age_years' => $rule->minimum_age_years ?? 0,
+            'age_months' => 0,
         ];
     }
 

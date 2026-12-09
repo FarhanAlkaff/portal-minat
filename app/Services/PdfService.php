@@ -27,4 +27,14 @@ class PdfService
         return Pdf::loadView('pdf.observation', ['reg' => $reg->load(['academicYear', 'grade', 'campus']), 'qr' => $qr])
             ->setPaper('a4');
     }
+
+    public function observationResult(StudentRegistration $reg)
+    {
+        $qr = base64_encode(
+            QrCode::format('svg')->size(180)->margin(1)
+                ->generate(url("/verify/{$reg->verification_token}"))
+        );
+        return Pdf::loadView('pdf.observation_result', ['reg' => $reg->load(['academicYear', 'grade', 'campus', 'notes']), 'qr' => $qr])
+            ->setPaper('a4');
+    }
 }

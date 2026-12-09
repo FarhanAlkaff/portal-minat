@@ -10,14 +10,27 @@ use Illuminate\Support\Facades\Log;
 
 class WhatsappNotificationService
 {
+    public const DEFAULT_OBSERVATION_TEMPLATE = "*PORMIN — Al-Azhar Cairo Palembang*\n\n"
+        . "Assalamu'alaikum Bapak/Ibu Orang Tua dari *{nama_anak}*,\n\n"
+        . "Kami mengundang Bapak/Ibu untuk mengikuti observasi calon murid dengan detail berikut:\n\n"
+        . "No. Pendaftaran: *{no_pendaftaran}*\n"
+        . "Jenjang: {jenjang} · TA {tahun_ajaran}\n"
+        . "Tanggal: *{tanggal}*\n"
+        . "Waktu: *{waktu}*\n"
+        . "Lokasi: {lokasi}{ruang_baris}{catatan_baris}\n\n"
+        . "Mohon hadir tepat waktu. Terima kasih.\n"
+        . "— Panitia PMB Al-Azhar Cairo Palembang";
+
     /**
      * Notify parent that observation is scheduled.
      * Returns array: ['sent' => bool, 'wa_link' => string, 'driver' => string, 'phone' => string|null, 'error' => ?string]
      */
-    public function notifyObservationScheduled(StudentRegistration $reg, int $adminId = null): array
+    public function notifyObservationScheduled(StudentRegistration $reg, ?int $adminId = null, ?string $customMessage = null): array
     {
         $phone = $this->pickPhone($reg);
-        $message = $this->composeObservationMessage($reg);
+        $message = ($customMessage !== null && trim($customMessage) !== '')
+            ? trim($customMessage)
+            : $this->composeObservationMessage($reg);
         $waLink = $phone ? $this->buildWaLink($phone, $message) : null;
 
         $driver = InformationSetting::get('wa_driver', 'link');
@@ -61,23 +74,54 @@ class WhatsappNotificationService
         return $result;
     }
 
-    public function composeObservationMessage(StudentRegistration $reg): string
+    public function getObservationTemplate(): string
     {
-        $reg->loadMissing(['grade', 'academicYear']);
+        $saved = InformationSetting::get('wa_observation_template');
+        return ($saved !== null && trim($saved) !== '') ? $saved : self::DEFAULT_OBSERVATION_TEMPLATE;
+    }
+
+    public function composeObservationMessage(StudentRegistration $reg, ?string $template = null): string
+    {
+        $reg->loadMissing(['grade', 'academicYear', 'campus']);
         $date = $reg->observation_date ? \Carbon\Carbon::parse($reg->observation_date)->translatedFormat('l, d F Y') : '-';
         $time = $reg->observation_time ? substr($reg->observation_time, 0, 5) . ' WIB' : '-';
-        $loc = $reg->observation_location ?? '-';
-        $room = $reg->observation_room ? "\nRuang: {$reg->observation_room}" : '';
-        return "*PORMIN — Al-Azhar Cairo Palembang*\n\n"
-            . "Assalamu'alaikum Bapak/Ibu Orang Tua dari *{$reg->full_name}*,\n\n"
-            . "Kami mengundang Bapak/Ibu untuk mengikuti observasi calon murid dengan detail berikut:\n\n"
-            . "No. Pendaftaran: *{$reg->registration_number}*\n"
-            . "Jenjang: {$reg->grade->code} · TA {$reg->academicYear->name}\n"
-            . "Tanggal: *{$date}*\n"
-            . "Waktu: *{$time}*\n"
-            . "Lokasi: {$loc}{$room}\n\n"
-            . "Mohon hadir tepat waktu. Terima kasih.\n"
-            . "— Panitia PMB Al-Azhar Cairo Palembang";
+        $loc = $reg->observation_location ?: ($reg->campus?->name ?? '-');
+        $room = trim((string) ($reg->observation_room ?? ''));
+        $notes = trim((string) ($reg->observation_notes ?? ''));
+
+        $tpl = $template ?? $this->getObservationTemplate();
+
+        return str_replace(
+            [
+                '{nama_anak}',
+                '{no_pendaftaran}',
+                '{jenjang}',
+                '{tahun_ajaran}',
+                '{kampus}',
+                '{tanggal}',
+                '{waktu}',
+                '{lokasi}',
+                '{ruang}',
+                '{ruang_baris}',
+                '{catatan}',
+                '{catatan_baris}',
+            ],
+            [
+                $reg->full_name,
+                $reg->registration_number,
+                $reg->grade?->code ?? '-',
+                $reg->academicYear?->name ?? '-',
+                $reg->campus?->name ?? '-',
+                $date,
+                $time,
+                $loc,
+                $room ?: '-',
+                $room !== '' ? "\nRuang: {$room}" : '',
+                $notes ?: '-',
+                $notes !== '' ? "\nCatatan: {$notes}" : '',
+            ],
+            $tpl
+        );
     }
 
     public function buildWaLink(string $phone, string $message): string

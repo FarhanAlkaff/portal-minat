@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AcademicYear;
 use App\Models\Campus;
+use App\Models\Faq;
 use App\Models\Grade;
 use App\Models\GradeAgeRule;
 use App\Models\InformationSetting;
 use App\Models\LandingSlider;
 use App\Models\StudentCategory;
+use App\Services\ImageOptimizer;
 use Illuminate\Http\Request;
 
 class MasterController extends Controller
@@ -61,6 +63,7 @@ class MasterController extends Controller
         $data = $req->validate([
             'id' => ['nullable', 'exists:grades,id'],
             'code' => ['required', 'string', 'max:20'],
+            'nis_format' => ['nullable', 'string', 'max:60'],
             'name' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer'],
@@ -68,6 +71,7 @@ class MasterController extends Controller
         ]);
         Grade::updateOrCreate(['id' => $data['id'] ?? 0], [
             'code' => strtoupper(trim($data['code'])),
+            'nis_format' => !empty($data['nis_format']) ? trim($data['nis_format']) : null,
             'name' => $data['name'],
             'description' => $data['description'] ?? null,
             'sort_order' => $data['sort_order'] ?? 0,
@@ -177,13 +181,29 @@ class MasterController extends Controller
     {
         $settings = InformationSetting::pluck('value', 'key');
         $sliders = LandingSlider::orderBy('sort_order')->orderBy('id')->get();
-        return view('admin.master.information', compact('settings', 'sliders'));
+        $faqs = Faq::orderBy('sort_order')->orderBy('id')->get();
+        return view('admin.master.information', compact('settings', 'sliders', 'faqs'));
     }
     public function saveInformation(Request $req)
     {
-        $keys = ['landing_hero_title', 'landing_hero_subtitle', 'landing_hero_description', 'info_pendaftaran', 'info_persyaratan', 'info_alur', 'info_jadwal', 'info_faq', 'contact_phone', 'contact_email', 'contact_address', 'announcement_title', 'announcement_items', 'announcement_active', 'wa_country_code', 'wa_driver', 'wa_fonnte_token'];
+        $keys = [
+            'landing_hero_title', 'landing_hero_subtitle', 'landing_hero_description',
+            'info_pendaftaran', 'info_persyaratan', 'info_alur', 'info_jadwal', 'info_faq',
+            'req_pgtk', 'req_sd', 'req_smp', 'req_sma', 'req_notes',
+            'contact_phone', 'contact_email', 'contact_address',
+            'announcement_title', 'announcement_items', 'announcement_active',
+            'wa_country_code', 'wa_driver', 'wa_fonnte_token',
+            'principal_name', 'principal_nip',
+            'sk_rereg_start_date', 'sk_rereg_end_date', 'sk_fee_items', 'sk_discount_label', 'sk_discount_amount'
+        ];
         foreach ($keys as $k) {
             if ($req->has($k)) InformationSetting::set($k, (string) $req->input($k));
+        }
+
+        // Status Aktif/Nonaktif Persyaratan per Jenjang
+        $reqActiveSwitches = ['req_pgtk_active', 'req_sd_active', 'req_smp_active', 'req_sma_active'];
+        foreach ($reqActiveSwitches as $swKey) {
+            InformationSetting::set($swKey, $req->boolean($swKey) ? '1' : '0');
         }
         // Logo upload
         if ($req->hasFile('logo')) {
@@ -195,6 +215,30 @@ class MasterController extends Controller
         }
         if ($req->boolean('logo_remove')) {
             InformationSetting::set('logo_path', null);
+        }
+
+        // TTD Kepala Sekolah upload (untuk SK Hasil Observasi PDF)
+        if ($req->hasFile('principal_signature')) {
+            $req->validate(['principal_signature' => ['image', 'mimes:jpeg,png,jpg,webp,svg', 'max:2048']]);
+            $sig = $req->file('principal_signature');
+            $sigName = 'ttd-kepsek-' . time() . '.' . $sig->getClientOriginalExtension();
+            $sig->move(public_path('uploads'), $sigName);
+            InformationSetting::set('principal_signature_path', 'uploads/' . $sigName);
+        }
+        if ($req->boolean('principal_signature_remove')) {
+            InformationSetting::set('principal_signature_path', null);
+        }
+
+        // Stempel Sekolah upload (opsional untuk SK Hasil Observasi PDF)
+        if ($req->hasFile('principal_stamp')) {
+            $req->validate(['principal_stamp' => ['image', 'mimes:jpeg,png,jpg,webp,svg', 'max:2048']]);
+            $stamp = $req->file('principal_stamp');
+            $stampName = 'stempel-sekolah-' . time() . '.' . $stamp->getClientOriginalExtension();
+            $stamp->move(public_path('uploads'), $stampName);
+            InformationSetting::set('principal_stamp_path', 'uploads/' . $stampName);
+        }
+        if ($req->boolean('principal_stamp_remove')) {
+            InformationSetting::set('principal_stamp_path', null);
         }
         return back()->with('success', 'Informasi landing tersimpan.');
     }
@@ -226,12 +270,20 @@ class MasterController extends Controller
 
         if ($req->hasFile('image')) {
             $file = $req->file('image');
-            $filename = 'slider-' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
             $targetDir = public_path('uploads/sliders');
             if (!file_exists($targetDir)) {
                 mkdir($targetDir, 0755, true);
             }
-            $file->move($targetDir, $filename);
+
+            $filename = 'slider-' . time() . '-' . uniqid() . '.webp';
+            $destPath = $targetDir . '/' . $filename;
+
+            // Otomatis convert ke WebP untuk performa & hemat penyimpanan
+            $converted = ImageOptimizer::convertFileToWebp($file->getRealPath(), $destPath, 82, 1600);
+            if (!$converted) {
+                $filename = 'slider-' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $file->move($targetDir, $filename);
+            }
 
             // Remove old uploaded file if in uploads/sliders
             if ($slider->image_path && str_starts_with($slider->image_path, 'uploads/sliders/') && file_exists(public_path($slider->image_path))) {
@@ -263,5 +315,51 @@ class MasterController extends Controller
         \App\Services\AuditLogger::log("Menghapus foto slider landing page ID #{$slider->id}");
 
         return back()->with('success', 'Foto slider berhasil dihapus.');
+    }
+
+    public function saveFaq(Request $req)
+    {
+        $id = $req->input('id');
+        $data = $req->validate([
+            'question' => ['required', 'string', 'max:255'],
+            'answer' => ['required', 'string', 'max:5000'],
+            'category' => ['required', 'string', 'max:60'],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
+            'is_active' => ['nullable'],
+        ], [
+            'question.required' => 'Pertanyaan FAQ wajib diisi.',
+            'question.max' => 'Pertanyaan maksimal 255 karakter.',
+            'answer.required' => 'Jawaban FAQ wajib diisi.',
+            'category.required' => 'Kategori FAQ wajib dipilih atau diisi.',
+        ]);
+
+        if ($id) {
+            $faq = Faq::findOrFail($id);
+        } else {
+            $faq = new Faq();
+        }
+
+        $faq->question = trim($data['question']);
+        $faq->answer = trim($data['answer']);
+        $faq->category = trim($data['category']);
+        $faq->sort_order = (int) ($req->input('sort_order') ?? 0);
+        $faq->is_active = $req->boolean('is_active');
+        $faq->save();
+
+        \App\Services\AuditLogger::log(
+            $id ? "Mengubah FAQ #{$faq->id} ({$faq->question})" : "Menambahkan FAQ baru #{$faq->id} ({$faq->question})"
+        );
+
+        return back()->with('success', $id ? 'Pertanyaan FAQ berhasil diperbarui.' : 'Pertanyaan FAQ baru berhasil ditambahkan.');
+    }
+
+    public function destroyFaq(Faq $faq)
+    {
+        $question = $faq->question;
+        $faq->delete();
+
+        \App\Services\AuditLogger::log("Menghapus FAQ ID #{$faq->id} ({$question})");
+
+        return back()->with('success', "Pertanyaan FAQ berhasil dihapus.");
     }
 }

@@ -99,7 +99,7 @@
                 <div style="width:36px;height:36px;border-radius:10px;background:#EDE9FE;color:#6B2D8C;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">
                     <i class="bi bi-shield-lock-fill"></i>
                 </div>
-                <h6 class="fw-bold mb-0 text-dark" style="font-family:'Fraunces',serif;">Tips Keamanan Akun</h6>
+                <h6 class="fw-bold mb-0 text-dark" style="font-family:'Arsenica Antiqua', Georgia, serif;">Tips Keamanan Akun</h6>
             </div>
             <ul class="text-muted small ps-3 mb-0 d-flex flex-column gap-2" style="line-height:1.6;">
                 <li>Jangan membagikan kata sandi akun Anda kepada siapapun.</li>

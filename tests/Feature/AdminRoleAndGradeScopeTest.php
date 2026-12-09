@@ -89,6 +89,29 @@ class AdminRoleAndGradeScopeTest extends TestCase
         $response->assertStatus(403);
     }
 
+    public function test_super_admin_can_access_batch_import_and_grade_admin_cannot(): void
+    {
+        // Super Admin can access import form and template
+        $resSuper = $this->actingAs($this->superAdmin)->get(route('admin.registrations.import'));
+        $resSuper->assertStatus(200);
+
+        $resSuperTpl = $this->actingAs($this->superAdmin)->get(route('admin.registrations.import.template'));
+        $resSuperTpl->assertStatus(200);
+
+        // Grade Admin (PG-TK, SD, SMP) CANNOT access import (403 Forbidden)
+        $resTk = $this->actingAs($this->adminTk)->get(route('admin.registrations.import'));
+        $resTk->assertStatus(403);
+
+        $resSd = $this->actingAs($this->adminSd)->get(route('admin.registrations.import.template'));
+        $resSd->assertStatus(403);
+
+        $file = \Illuminate\Http\UploadedFile::fake()->create('dummy.csv', 10);
+        $resPost = $this->actingAs($this->adminTk)->post(route('admin.registrations.import.store'), [
+            'csv' => $file,
+        ]);
+        $resPost->assertStatus(403);
+    }
+
     public function test_grade_admin_dashboard_only_contains_assigned_grades(): void
     {
         $response = $this->actingAs($this->adminTk)->get(route('admin.dashboard'));

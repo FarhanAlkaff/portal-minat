@@ -13,7 +13,7 @@
                     <span class="brand-mark" style="width:40px;height:40px;font-size:1.2rem;">AZ</span>
                 @endif
                 <div class="d-flex flex-column lh-1">
-                    <span style="font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;">PORMIN</span>
+                    <span style="font-family:'Arsenica Antiqua', Georgia, serif;font-weight:700;font-size:1.05rem;">PORMIN</span>
                     <small style="opacity:.85;font-size:.7rem;">Al-Azhar Cairo Palembang</small>
                 </div>
             </a>
@@ -23,13 +23,12 @@
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 gap-1 pt-2 pt-lg-0">
                     <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}" data-testid="nav-home">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('info.pendaftaran') }}" data-testid="nav-info">Informasi</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('info.persyaratan') }}" data-testid="nav-persyaratan">Persyaratan</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('info.alur') }}" data-testid="nav-alur">Alur</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('info.jadwal') }}" data-testid="nav-jadwal">Jadwal</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('info.faq') }}" data-testid="nav-faq">FAQ</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('registration.check') }}" data-testid="nav-cek">Cek Pendaftaran</a></li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-gold px-3 py-2 rounded-pill shadow-xs" href="{{ route('registration.create') }}" data-testid="nav-daftar-cta">Daftar Sekarang <i class="bi bi-arrow-right ms-1"></i></a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="shiny-cta shiny-cta-sm" href="{{ route('registration.create') }}" data-testid="nav-daftar-cta"><span>Daftar Sekarang <i class="bi bi-arrow-right"></i></span></a></li>
                 </ul>
             </div>
         </div>
@@ -53,7 +52,7 @@
                         @endif
                     </a>
                     <div>
-                        <div style="font-family:'Fraunces',serif;font-weight:700;">PORMIN</div>
+                        <div style="font-family:'Arsenica Antiqua', Georgia, serif;font-weight:700;">PORMIN</div>
                         <small style="opacity:.75;">Portal Minat · Al-Azhar Cairo Palembang</small>
                     </div>
                 </div>

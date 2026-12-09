@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             Illuminate\Http\Request::HEADER_X_FORWARDED_AWS_ELB
         );
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
         $middleware->alias([
             'super_admin' => \App\Http\Middleware\EnsureSuperAdmin::class,
             'admin_timeout' => \App\Http\Middleware\AdminInactivityTimeout::class,

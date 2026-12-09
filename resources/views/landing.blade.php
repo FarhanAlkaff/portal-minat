@@ -176,16 +176,22 @@
     <div class="container hero-inner py-2 py-md-4">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
-                <span class="badge rounded-pill px-3 py-1.5 mb-2" style="background:rgba(167,139,250,.22);color:#E9D8FD;letter-spacing:.12em;font-size:clamp(0.68rem, 1.8vw, 0.78rem);">PORTAL MINAT · PMB {{ optional($activeYear)->name }}</span>
+                <span class="d-inline-block mb-2 px-4 py-1" style="background:rgba(167,139,250,.24);border:1px solid rgba(233,216,253,.28);color:#E9D8FD;letter-spacing:.12em;font-size:clamp(0.68rem, 1.8vw, 0.78rem);font-weight:700;transform:skewX(-18deg);border-radius:4px;">
+                    <span class="d-inline-block" style="transform:skewX(18deg);">PORTAL MINAT · PMB {{ optional($activeYear)->name }}</span>
+                </span>
                 <h1 class="hero-title mt-2 mb-2" style="font-size:clamp(1.85rem, 4.5vw, 3.4rem);line-height:1.15;">{{ $settings['landing_hero_title'] ?? 'Pendaftaran Murid Baru' }}</h1>
-                <h2 class="h5 mb-3" style="color:var(--azhar-gold);font-family:'Fraunces',serif;font-size:clamp(1.05rem, 2.2vw, 1.35rem);">{{ $settings['landing_hero_subtitle'] ?? 'Al-Azhar Cairo Palembang' }}</h2>
+                <h2 class="h5 mb-3" style="color:var(--azhar-gold);font-family:'Arsenica Antiqua', Georgia, serif;font-size:clamp(1.05rem, 2.2vw, 1.35rem);">{{ $settings['landing_hero_subtitle'] ?? 'Al-Azhar Cairo Palembang' }}</h2>
                 <p class="lead mb-4 opacity-90" style="max-width:620px;font-size:clamp(0.92rem, 1.8vw, 1.1rem);line-height:1.6;">{{ $settings['landing_hero_description'] ?? 'Selamat datang di portal resmi pendaftaran Al-Azhar Cairo Palembang.' }}</p>
                 <div class="d-flex flex-column flex-sm-row gap-2 pt-1">
-                    <a href="{{ route('registration.create') }}" class="btn btn-gold btn-lg px-4 py-2.5 rounded-pill text-center shadow-xs" data-testid="hero-daftar-btn">
-                        Daftar Sekarang <i class="bi bi-arrow-right ms-1"></i>
+                    <a href="{{ route('registration.create') }}" class="shiny-cta shiny-cta-lg text-center" data-testid="hero-daftar-btn">
+                        <span>Daftar Sekarang <i class="bi bi-arrow-right"></i></span>
                     </a>
-                    <a href="{{ route('registration.check') }}" class="btn btn-outline-light btn-lg px-4 py-2.5 rounded-pill text-center" data-testid="hero-cek-btn">
-                        <i class="bi bi-search me-1"></i> Cek Pendaftaran
+                    <a href="{{ route('registration.check') }}" class="dash-cta text-center" data-testid="hero-cek-btn">
+                        <svg aria-hidden="true" class="dash-cta-outline">
+                            <rect width="100%" height="100%" rx="9999" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" />
+                        </svg>
+                        <i class="bi bi-search"></i>
+                        <span>Cek Pendaftaran</span>
                     </a>
                 </div>
             </div>

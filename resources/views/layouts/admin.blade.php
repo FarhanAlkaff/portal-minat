@@ -17,7 +17,7 @@
                     <span class="brand-mark" style="width:38px;height:38px;font-size:1.05rem;flex-shrink:0;box-shadow:0 4px 12px rgba(147,51,234,0.35);">AZ</span>
                 @endif
                 <div class="overflow-hidden sidebar-hide-on-collapse">
-                    <div style="font-family:'Fraunces',serif;font-weight:700;font-size:1.02rem;line-height:1.2;">PORMIN Admin</div>
+                    <div style="font-family:'Arsenica Antiqua', Georgia, serif;font-weight:700;font-size:1.02rem;line-height:1.2;">PORMIN Admin</div>
                     <small class="text-truncate d-block" style="color:#C4B5FD;font-size:0.72rem;">Al-Azhar Cairo Plg</small>
                 </div>
             </a>
@@ -45,9 +45,21 @@
                 <i class="bi bi-person-plus-fill me-2 fs-6"></i>
                 <span class="sidebar-hide-on-collapse">Input Pendaftaran</span>
             </a>
-            <a href="{{ route('admin.registrations.import') }}" class="nav-link-item {{ request()->routeIs('admin.registrations.import*') ? 'active' : '' }}" title="Import Batch CSV" data-testid="sidebar-import">
-                <i class="bi bi-file-earmark-arrow-up-fill me-2 fs-6"></i>
-                <span class="sidebar-hide-on-collapse">Import Batch CSV</span>
+            @if(auth()->user()->isSuperAdmin())
+                <a href="{{ route('admin.registrations.import') }}" class="nav-link-item {{ request()->routeIs('admin.registrations.import*') ? 'active' : '' }}" title="Import Batch CSV" data-testid="sidebar-import">
+                    <i class="bi bi-file-earmark-arrow-up-fill me-2 fs-6"></i>
+                    <span class="sidebar-hide-on-collapse">Import Batch CSV</span>
+                </a>
+            @endif
+            <a href="{{ route('admin.payments.index') }}" class="nav-link-item {{ request()->routeIs('admin.payments*') ? 'active' : '' }}" title="Rekap Pembayaran" data-testid="sidebar-payments">
+                <i class="bi bi-cash-coin me-2 fs-6"></i>
+                <span class="sidebar-hide-on-collapse">Rekap Pembayaran</span>
+            </a>
+
+            <div class="text-uppercase small px-2 mt-3 mb-1 sidebar-hide-on-collapse" style="color:#A78BFA;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;">Portal Siswa (PORSIS)</div>
+            <a href="{{ route('admin.students.index') }}" class="nav-link-item {{ request()->routeIs('admin.students*') ? 'active' : '' }}" title="Data Siswa (PORSIS)" data-testid="sidebar-porsis">
+                <i class="bi bi-mortarboard-fill me-2 fs-6"></i>
+                <span class="sidebar-hide-on-collapse">Data Siswa</span>
             </a>
 
             @if(auth()->user()->isSuperAdmin())
@@ -128,7 +140,7 @@
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <div>
-                    <h5 class="fw-bold mb-0 text-dark" style="font-family:'Fraunces',serif;">Panel Kendali</h5>
+                    <h5 class="fw-bold mb-0 text-dark" style="font-family:'Arsenica Antiqua', Georgia, serif;">Panel Kendali</h5>
                     <small class="text-muted">
                         <i class="bi bi-calendar-event me-1"></i>{{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}
                     </small>
@@ -200,7 +212,7 @@
                         <i class="bi bi-clock-history fs-4"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-dark mb-0" id="afkWarningModalLabel" style="font-family:'Fraunces',serif; font-size: 1.2rem;">Peringatan Inaktivitas</h5>
+                        <h5 class="modal-title fw-bold text-dark mb-0" id="afkWarningModalLabel" style="font-family:'Arsenica Antiqua', Georgia, serif; font-size: 1.2rem;">Peringatan Inaktivitas</h5>
                         <small class="text-muted">Keamanan Akun Admin</small>
                     </div>
                 </div>
