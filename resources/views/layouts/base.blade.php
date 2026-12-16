@@ -21,6 +21,15 @@
             --azhar-ink:#1F1626;           /* Teks Gelap Kontras Tinggi & Nyaman */
         }
         html,body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--azhar-ink);background:var(--azhar-cream);}
+        /* Penyesuaian skala compact otomatis untuk layar laptop (992px - 1480px) */
+        @media (min-width: 992px) and (max-width: 1279.98px) {
+            html { font-size: 13.5px; }
+            .sidebar { width: 220px !important; min-width: 220px !important; }
+        }
+        @media (min-width: 1280px) and (max-width: 1480px) {
+            html { font-size: 14.5px; }
+            .sidebar { width: 236px !important; min-width: 236px !important; }
+        }
         h1,h2,h3,.display-1,.display-2,.display-3,.display-4,.display-5,.display-6,.hero-title{font-family:'Arsenica Antiqua', Georgia, serif;letter-spacing:-.02em;}
         a{color:var(--azhar-green);}
         

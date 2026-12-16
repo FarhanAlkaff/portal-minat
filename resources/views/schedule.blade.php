@@ -116,14 +116,17 @@
         </div>
 
         <!-- Ketentuan & Catatan Penting -->
-        <div class="card border-0 rounded-4 shadow-xs p-3.5 p-md-4 mb-4" style="background: #FFFFFF; border: 1.5px solid #E9D8FD !important;">
-            <div class="d-flex align-items-start gap-3">
-                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-0.5" style="width: 38px; height: 38px; background: #F3E8FF; color: #6B2D8C; font-size: 1.15rem;">
-                    <i class="bi bi-info-circle-fill"></i>
+        <div class="card border-0 rounded-4 shadow-xs p-3 p-md-4 mb-4" style="background: #FFFFFF; border: 1.5px solid #E9D8FD !important;">
+            <div class="d-flex flex-column flex-sm-row align-items-start gap-2 gap-sm-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: #F3E8FF; color: #6B2D8C; font-size: 1.15rem;">
+                        <i class="bi bi-info-circle-fill"></i>
+                    </div>
+                    <strong class="text-dark d-sm-none" style="font-size: 0.92rem;">Catatan &amp; Ketentuan Jadwal PPDB:</strong>
                 </div>
                 <div class="small text-secondary flex-grow-1" style="line-height: 1.65;">
-                    <strong class="text-dark d-block mb-1.5" style="font-size: 0.92rem;">
-                        <i class="bi bi-pin-angle-fill text-purple me-1"></i> Catatan & Ketentuan Jadwal PPDB:
+                    <strong class="text-dark d-none d-sm-block mb-2" style="font-size: 0.92rem;">
+                        <i class="bi bi-pin-angle-fill text-purple me-1"></i> Catatan &amp; Ketentuan Jadwal PPDB:
                     </strong>
                     <ul class="mb-0 ps-3">
                         <li class="mb-1"><strong>Kuota Terbatas:</strong> Setiap jenjang (PG, TK, SD, SMP) memiliki batas kuota rombongan belajar. Pendaftaran dapat ditutup lebih awal apabila kuota telah terpenuhi.</li>
@@ -138,10 +141,10 @@
         </div>
 
         <!-- Quick Action Card (WhatsApp & Daftar) -->
-        <div class="card border-0 rounded-4 shadow-xs p-3.5 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
+        <div class="card border-0 rounded-4 shadow-xs p-3 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div class="small text-secondary">
-                    <strong class="text-dark d-block mb-0.5" style="font-size: 0.95rem;">Ingin Konfirmasi Jadwal atau Konsultasi?</strong>
+                    <strong class="text-dark d-block mb-1" style="font-size: 0.95rem;">Ingin Konfirmasi Jadwal atau Konsultasi?</strong>
                     <span>Panitia PPDB Al-Azhar Cairo Palembang siap melayani dan mendampingi proses pendaftaran putra/putri Anda.</span>
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-shrink-0 justify-content-md-end flex-wrap req-action-buttons">
@@ -156,7 +159,7 @@
                             <span>Chat WhatsApp</span>
                         </a>
                     @endif
-                    <a href="{{ route('info.alur') }}" class="btn btn-outline-secondary rounded-pill fw-semibold shadow-2xs d-inline-flex align-items-center justify-content-center gap-2 text-nowrap bg-white" style="font-size: 0.84rem; padding: 0.48rem 1.15rem;">
+                    <a href="{{ route('info.alur') }}" class="btn btn-outline-secondary btn-req-flow rounded-pill fw-semibold shadow-2xs d-inline-flex align-items-center justify-content-center gap-2 text-nowrap bg-white" style="font-size: 0.84rem; padding: 0.48rem 1.15rem;">
                         <i class="bi bi-diagram-3"></i>
                         <span>Lihat Alur PPDB</span>
                     </a>
@@ -303,21 +306,24 @@
         }
         .req-action-buttons {
             width: 100%;
-        }
-        .btn-whatsapp, .btn-req-register {
-            font-size: 0.8rem;
-            padding: 0.45rem 0.95rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .req-action-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem !important;
         }
-        .btn-whatsapp, .btn-req-register {
-            flex: 1 1 auto;
+        .req-action-buttons .btn-whatsapp,
+        .req-action-buttons .btn-req-flow {
+            flex: 1 1 calc(50% - 0.25rem);
+            font-size: 0.8rem !important;
+            padding: 0.5rem 0.75rem !important;
             text-align: center;
+            justify-content: center;
+        }
+        .req-action-buttons .shiny-cta {
+            width: 100%;
+            display: flex !important;
+            justify-content: center;
+            text-align: center;
+            padding: 0.65rem 1.25rem !important;
         }
     }
 </style>

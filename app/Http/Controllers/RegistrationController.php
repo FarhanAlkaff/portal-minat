@@ -27,7 +27,7 @@ class RegistrationController extends Controller
     public function landing()
     {
         $grades = Grade::with('ageRule')->where('is_active', true)->orderBy('sort_order')->get();
-        $years = AcademicYear::orderByDesc('start_year')->get();
+        $years = AcademicYear::orderBy('start_year')->get();
         $activeYear = AcademicYear::active();
         $settings = InformationSetting::pluck('value', 'key');
         $sliders = \App\Models\LandingSlider::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
@@ -305,7 +305,7 @@ class RegistrationController extends Controller
     public function create(Request $request)
     {
         $grades = Grade::with('ageRule')->where('is_active', true)->orderBy('sort_order')->get();
-        $years = AcademicYear::orderByDesc('start_year')->get();
+        $years = AcademicYear::orderBy('start_year')->get();
         $campuses = Campus::where('is_active', true)->get();
         $categories = StudentCategory::where('is_active', true)->get();
 
@@ -392,7 +392,7 @@ class RegistrationController extends Controller
     {
         return view('registration.alumni', [
             'grades' => Grade::where('is_active', true)->with('ageRule')->orderBy('sort_order')->get(),
-            'years' => AcademicYear::orderByDesc('start_year')->get(),
+            'years' => AcademicYear::orderBy('start_year')->get(),
             'campuses' => Campus::where('is_active', true)->get(),
             'student' => null,
         ]);
@@ -420,7 +420,7 @@ class RegistrationController extends Controller
 
         return view('registration.alumni', [
             'grades' => Grade::where('is_active', true)->with('ageRule')->orderBy('sort_order')->get(),
-            'years' => AcademicYear::orderByDesc('start_year')->get(),
+            'years' => AcademicYear::orderBy('start_year')->get(),
             'campuses' => Campus::where('is_active', true)->get(),
             'student' => $student,
         ]);

@@ -111,14 +111,23 @@
     }
     @media (max-width: 991.98px) {
         .navbar-azhar .navbar-collapse {
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+            transition: height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .navbar-azhar .navbar-collapse .navbar-nav {
             background: linear-gradient(180deg, rgba(36, 10, 52, 0.98) 0%, rgba(21, 2, 33, 0.98) 100%);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            padding: 1.25rem;
-            margin-top: 0.85rem;
+            padding: 1.1rem !important;
+            margin-top: 0.75rem;
+            margin-bottom: 0.35rem;
             border-radius: 18px;
             border: 1px solid rgba(233, 216, 253, 0.2);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+            box-shadow: 0 18px 36px rgba(0,0,0,0.4);
         }
         .navbar-azhar .navbar-nav .nav-link {
             padding: 0.75rem 1rem !important;

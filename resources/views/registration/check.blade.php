@@ -45,7 +45,7 @@
 
         <!-- Alert Pesan Error jika Tidak Ditemukan atau Akses Dibatasi -->
         @if($error || session('error'))
-            <div class="alert alert-danger border-0 rounded-4 shadow-sm p-3 mb-3 d-flex align-items-start gap-2.5 bga-card" style="background: rgba(254, 242, 242, 0.95); backdrop-filter: blur(12px);">
+            <div class="alert alert-danger border-0 rounded-4 shadow-sm p-3 mb-3 d-flex align-items-start gap-2 bga-card" style="background: rgba(254, 242, 242, 0.95); backdrop-filter: blur(12px);">
                 <i class="bi bi-shield-lock-fill fs-5 flex-shrink-0 text-danger mt-0.5"></i>
                 <div class="small">
                     <strong class="text-danger d-block mb-0.5">{{ session('error') ? 'Verifikasi Keamanan Diperlukan' : 'Pencarian Belum Ditemukan' }}</strong>
@@ -56,16 +56,16 @@
 
         <!-- Hasil jika Ditemukan Lebih dari 1 Murid yang Cocok -->
         @if(isset($matches) && $matches->isNotEmpty())
-            <div class="card border-0 rounded-4 shadow-sm p-3.5 p-sm-4 mb-3 bga-card" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px); border: 1.5px solid rgba(233, 216, 253, 0.9) !important;">
+            <div class="card border-0 rounded-4 shadow-sm p-3 p-sm-4 mb-3 bga-card" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px); border: 1.5px solid rgba(233, 216, 253, 0.9) !important;">
                 <h5 class="fw-bold text-dark mb-1" style="font-size: 1rem;">Ditemukan {{ $matches->count() }} Data Calon Murid</h5>
                 <p class="text-muted small mb-3" style="font-size: 0.82rem;">Silakan pilih data ananda yang sesuai di bawah ini:</p>
 
                 <div class="d-flex flex-column gap-2">
                     @foreach($matches as $m)
-                        <div class="p-2.5 p-sm-3 rounded-3 border d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2" style="background: #FAF8FD; border-color: #E9D8FD !important;">
+                        <div class="p-3 rounded-3 border d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2" style="background: #FAF8FD; border-color: #E9D8FD !important;">
                             <div>
                                 <div class="fw-bold text-dark" style="font-size: 0.92rem;">{{ $m->full_name }}</div>
-                                <div class="text-muted small d-flex flex-wrap align-items-center gap-1.5 mt-0.5" style="font-size: 0.78rem;">
+                                <div class="text-muted small d-flex flex-wrap align-items-center gap-2 mt-1" style="font-size: 0.78rem;">
                                     <span class="badge bg-light text-dark border">{{ $m->grade?->code ?? 'Grade' }}</span>
                                     <span>TA {{ $m->academicYear?->name ?? '-' }}</span>
                                     <span>•</span>

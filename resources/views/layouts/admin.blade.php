@@ -174,7 +174,7 @@
             </div>
         </header>
 
-        <div class="p-4 flex-grow-1">
+        <div class="p-3 p-xxl-4 flex-grow-1">
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 d-flex align-items-center gap-2" role="alert" data-testid="flash-success">
                     <i class="bi bi-check-circle-fill fs-5"></i>

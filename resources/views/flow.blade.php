@@ -318,20 +318,23 @@
         <!-- ========================================== -->
         <!-- BANNER BANTUAN & QUICK ACTION              -->
         <!-- ========================================== -->
-        <div class="card border-0 rounded-4 shadow-xs mt-4 mt-lg-5 p-3.5 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
+        <div class="card border-0 rounded-4 shadow-xs mt-4 mt-lg-5 p-3 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-                <div class="d-flex align-items-start gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-0.5" style="width: 40px; height: 40px; background: #F3E8FF; color: #6B2D8C; font-size: 1.2rem;">
-                        <i class="bi bi-info-circle-fill"></i>
+                <div class="d-flex flex-column flex-sm-row align-items-start gap-2 gap-sm-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: #F3E8FF; color: #6B2D8C; font-size: 1.15rem;">
+                            <i class="bi bi-info-circle-fill"></i>
+                        </div>
+                        <strong class="text-dark d-sm-none" style="font-size: 0.92rem; line-height: 1.3;">Butuh Bantuan Selama Proses Pendaftaran?</strong>
                     </div>
                     <div class="small text-secondary" style="line-height: 1.6;">
-                        <strong class="text-dark d-block mb-1">Butuh Bantuan Selama Proses Pendaftaran?</strong>
-                        <div>• Pendaftaran online dapat dilakukan kapan saja 24 jam sehari.</div>
-                        <div>• Bukti Pendaftaran format PDF otomatis diterbitkan setelah konfirmasi submit formulir.</div>
+                        <strong class="text-dark d-none d-sm-block mb-1">Butuh Bantuan Selama Proses Pendaftaran?</strong>
+                        <div class="mb-1">• Pendaftaran online dapat dilakukan kapan saja 24 jam sehari.</div>
+                        <div class="mb-1">• Bukti Pendaftaran format PDF otomatis diterbitkan setelah konfirmasi submit formulir.</div>
                         <div>• Panitia PPDB siap melayani pertanyaan seputar jadwal observasi dan persyaratan berkas.</div>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-shrink-0 justify-content-md-end flex-wrap req-action-buttons">
+                <div class="d-flex align-items-center gap-2 flex-shrink-0 justify-content-md-end flex-wrap req-action-buttons pt-1 pt-md-0">
                     @php
                         $phone = $settings['contact_phone'] ?? '0711-000-0000';
                         $cleanPhone = preg_replace('/[^0-9+]/', '', (string)$phone);
@@ -343,7 +346,7 @@
                             <span>Chat WhatsApp</span>
                         </a>
                     @endif
-                    <a href="{{ route('registration.check') }}" class="btn btn-outline-secondary rounded-pill fw-semibold shadow-2xs d-inline-flex align-items-center justify-content-center gap-2 text-nowrap bg-white" style="font-size: 0.84rem; padding: 0.48rem 1.15rem;">
+                    <a href="{{ route('registration.check') }}" class="btn btn-outline-secondary btn-req-check rounded-pill fw-semibold shadow-2xs d-inline-flex align-items-center justify-content-center gap-2 text-nowrap bg-white" style="font-size: 0.84rem; padding: 0.48rem 1.15rem;">
                         <i class="bi bi-search"></i>
                         <span>Cek Pendaftaran</span>
                     </a>
@@ -567,7 +570,7 @@
         line-height: 1.4;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 767.98px) {
         .flow-hero {
             padding-top: 2rem !important;
             padding-bottom: 2rem !important;
@@ -577,21 +580,24 @@
         }
         .req-action-buttons {
             width: 100%;
-        }
-        .btn-whatsapp, .btn-req-register {
-            font-size: 0.8rem;
-            padding: 0.45rem 0.95rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .req-action-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem !important;
         }
-        .btn-whatsapp, .btn-req-register {
-            flex: 1 1 auto;
+        .req-action-buttons .btn-whatsapp,
+        .req-action-buttons .btn-req-check {
+            flex: 1 1 calc(50% - 0.25rem);
+            font-size: 0.8rem !important;
+            padding: 0.5rem 0.75rem !important;
             text-align: center;
+            justify-content: center;
+        }
+        .req-action-buttons .shiny-cta {
+            width: 100%;
+            display: flex !important;
+            justify-content: center;
+            text-align: center;
+            padding: 0.65rem 1.25rem !important;
         }
     }
 </style>

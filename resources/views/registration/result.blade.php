@@ -57,14 +57,14 @@
                 style="background: linear-gradient(135deg, #FAF5FF 0%, #F5EEFA 100%); border: 1.5px solid #D8B4FE !important; box-shadow: 0 8px 20px -4px rgba(107, 45, 140, 0.1) !important;">
                 <div style="position:absolute; top:-30px; right:-30px; width:120px; height:120px; background:radial-gradient(circle, rgba(167,139,250,0.2) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
 
-                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2.5 position-relative">
-                    <div class="d-flex align-items-start gap-2.5">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 position-relative">
+                    <div class="d-flex align-items-start gap-2">
                         <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-2xs mt-0.5"
                             style="width:42px; height:42px; background:linear-gradient(135deg, #10B981, #059669); font-size:1.25rem;">
                             <i class="bi bi-patch-check-fill"></i>
                         </div>
                         <div>
-                            <div class="d-flex align-items-center gap-1.5 flex-wrap mb-1">
+                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                                 <span class="badge bg-success text-white px-2 py-0.5 rounded-pill fw-bold" style="font-size:0.68rem; letter-spacing:0.04em;">
                                     <i class="bi bi-check2-circle me-0.5"></i> RESMI DITERIMA
                                 </span>
@@ -81,7 +81,7 @@
 
                     <div class="w-100-mobile flex-shrink-0 pt-1 pt-md-0">
                         <a href="{{ route('porsis.form', $reg->registration_number) }}"
-                            class="btn btn-azhar rounded-pill px-3.5 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100-mobile text-nowrap"
+                            class="btn btn-azhar rounded-pill px-3 py-2 fw-bold shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100-mobile text-nowrap"
                             style="font-size:0.86rem; box-shadow: 0 4px 12px rgba(107, 45, 140, 0.22) !important;">
                             <i class="bi bi-pencil-square"></i>
                             <span>Lengkapi Biodata PORSIS</span>
@@ -99,9 +99,9 @@
 
             <div class="p-3 p-sm-4 p-lg-5">
                 <!-- Header Kartu Bukti Pendaftaran -->
-                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2.5 pb-3 pb-md-4 mb-3 mb-md-4 border-bottom">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 pb-3 pb-md-4 mb-3 mb-md-4 border-bottom">
                     <div class="flex-grow-1">
-                        <div class="d-inline-flex align-items-center gap-1 px-2.5 py-0.5 rounded-pill small fw-semibold mb-1.5"
+                        <div class="d-inline-flex align-items-center gap-1 px-2 py-0.5 rounded-pill small fw-semibold mb-1.5"
                             style="background:#F3E8FF; color:#6B2D8C; font-size:0.72rem; letter-spacing:0.04em;">
                             <i class="bi bi-patch-check-fill"></i> BUKTI PENDAFTARAN RESMI
                         </div>
@@ -109,14 +109,14 @@
                         <div class="reg-number-wrapper my-1.5">
                             <h1 class="reg-number-title mb-0" id="regNumberVal">{{ $reg->registration_number }}</h1>
                             <button type="button"
-                                class="btn btn-outline-azhar btn-copy-number btn-sm rounded-pill px-2.5 py-1 d-inline-flex align-items-center gap-1 shadow-none"
+                                class="btn btn-outline-azhar btn-copy-number btn-sm rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1 shadow-none"
                                 id="btnCopyReg" onclick="copyRegistrationNumber('{{ $reg->registration_number }}')"
                                 title="Salin Nomor Registrasi">
                                 <i class="bi bi-copy" id="copyIcon"></i> <span id="copyText">Salin Nomor</span>
                             </button>
                         </div>
 
-                        <div class="d-flex flex-wrap align-items-center gap-1.5 mt-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
                             <span class="fw-bold text-dark fs-6">{{ $reg->full_name }}</span>
                             <span class="badge rounded-pill bg-light text-dark border px-2 py-0.5 fw-medium" style="font-size:0.74rem;">{{ $reg->grade?->code ?? 'Grade' }}</span>
                             <span class="badge rounded-pill bg-light text-secondary border px-2 py-0.5 fw-medium" style="font-size:0.74rem;">TA {{ $reg->academicYear?->name ?? '-' }}</span>
@@ -136,7 +136,7 @@
                     <!-- Tombol Aksi Download / Cetak Dokumen (Bersih & Rapi tanpa duplikasi tombol) -->
                     <div class="d-flex flex-wrap gap-2 w-100-mobile align-items-center mt-2 mt-md-0">
                         <a href="{{ route('registration.pdf', $reg->registration_number) }}"
-                            class="btn btn-download-action rounded-pill px-3.5 py-2 shadow-sm d-inline-flex align-items-center justify-content-center gap-2"
+                            class="btn btn-download-action rounded-pill px-3 py-2 shadow-sm d-inline-flex align-items-center justify-content-center gap-2"
                             data-testid="btn-download-pdf">
                             <i class="bi bi-file-earmark-pdf-fill fs-5"></i>
                             <span>Download PDF</span>

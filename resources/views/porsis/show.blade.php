@@ -44,17 +44,17 @@
 <div class="container py-3 py-md-4" style="max-width: 1040px;">
     <!-- Navigasi & Action Bar -->
     <div class="d-flex align-items-center justify-content-between mb-3.5 flex-wrap gap-2">
-        <a href="{{ route('registration.result', $registration->registration_number) }}" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 shadow-2xs text-secondary fw-semibold d-inline-flex align-items-center gap-1.5 hover-purple">
+        <a href="{{ route('registration.result', $registration->registration_number) }}" class="btn btn-sm btn-light border rounded-pill px-3 py-1 shadow-2xs text-secondary fw-semibold d-inline-flex align-items-center gap-2 hover-purple">
             <i class="bi bi-arrow-left"></i>
             <span>Kembali ke Bukti Pendaftaran</span>
         </a>
 
         <div class="d-flex align-items-center gap-2 flex-wrap">
-            <a href="{{ route('porsis.form', $registration->registration_number) }}" class="btn btn-azhar btn-sm rounded-pill px-3.5 py-1.5 shadow-sm text-white fw-bold d-inline-flex align-items-center gap-1.5">
+            <a href="{{ route('porsis.form', $registration->registration_number) }}" class="btn btn-azhar btn-sm rounded-pill px-3 py-1 shadow-sm text-white fw-bold d-inline-flex align-items-center gap-2">
                 <i class="bi bi-pencil-square"></i>
                 <span>Perbarui Formulir</span>
             </a>
-            <button onclick="window.print()" class="btn btn-light btn-sm rounded-pill px-3 py-1.5 border shadow-2xs d-inline-flex align-items-center gap-1.5 text-dark fw-semibold">
+            <button onclick="window.print()" class="btn btn-light btn-sm rounded-pill px-3 py-1 border shadow-2xs d-inline-flex align-items-center gap-2 text-dark fw-semibold">
                 <i class="bi bi-printer"></i>
                 <span class="d-none d-sm-inline">Cetak Halaman</span>
             </button>
@@ -75,7 +75,7 @@
     @endif
 
     <!-- Modern Executive Profile Hero Card -->
-    <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4 mb-4 position-relative overflow-hidden porsis-hero-card" style="border: 1.5px solid #E9D8FD !important; box-shadow: 0 12px 32px rgba(107, 45, 140, 0.08) !important;">
+    <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4 mb-4 position-relative overflow-hidden porsis-hero-card" style="border: 1.5px solid #E9D8FD !important; box-shadow: 0 12px 32px rgba(107, 45, 140, 0.08) !important;">
         <div style="position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
         
         <div class="row align-items-center g-3.5 position-relative">
@@ -96,9 +96,9 @@
             <!-- Identitas Pokok & Badge Terorganisir -->
             <div class="col-12 col-sm">
                 <!-- Badges Row -->
-                <div class="d-flex align-items-center gap-1.5 flex-wrap mb-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
                     <!-- NIS / No Induk -->
-                    <span class="badge rounded-pill px-3 py-1.5 fw-bold d-inline-flex align-items-center gap-1.5" style="background: linear-gradient(135deg, #3A154F 0%, #6B2D8C 100%); color: #fff; font-size: 0.8rem; letter-spacing: 0.02em;">
+                    <span class="badge rounded-pill px-3 py-1 fw-bold d-inline-flex align-items-center gap-2" style="background: linear-gradient(135deg, #3A154F 0%, #6B2D8C 100%); color: #fff; font-size: 0.8rem; letter-spacing: 0.02em;">
                         <i class="bi bi-person-badge"></i>
                         <span>NIS: {{ $student->student_number ?: 'Menunggu Verifikasi' }}</span>
                         @if($student->student_number)
@@ -108,15 +108,15 @@
                         @endif
                     </span>
 
-                    <span class="badge rounded-pill bg-light text-dark border px-2.5 py-1 fw-semibold" style="font-size: 0.75rem;">
+                    <span class="badge rounded-pill bg-light text-dark border px-2 py-1 fw-semibold" style="font-size: 0.75rem;">
                         {{ $student->grade?->code ?? 'Grade' }} - {{ $student->campus?->name ?? 'Kampus' }}
                     </span>
 
-                    <span class="badge rounded-pill bg-light text-secondary border px-2.5 py-1 fw-semibold" style="font-size: 0.75rem;">
+                    <span class="badge rounded-pill bg-light text-secondary border px-2 py-1 fw-semibold" style="font-size: 0.75rem;">
                         TA {{ $student->academicYear?->name ?? '-' }}
                     </span>
 
-                    <span class="badge rounded-pill px-2.5 py-1 fw-semibold" style="font-size: 0.75rem; background: {{ $student->gender === 'L' ? '#EFF6FF' : '#FDF2F8' }}; color: {{ $student->gender === 'L' ? '#1D4ED8' : '#BE185D' }}; border: 1px solid {{ $student->gender === 'L' ? '#BFDBFE' : '#FBCFE8' }};">
+                    <span class="badge rounded-pill px-2 py-1 fw-semibold" style="font-size: 0.75rem; background: {{ $student->gender === 'L' ? '#EFF6FF' : '#FDF2F8' }}; color: {{ $student->gender === 'L' ? '#1D4ED8' : '#BE185D' }}; border: 1px solid {{ $student->gender === 'L' ? '#BFDBFE' : '#FBCFE8' }};">
                         <i class="bi bi-gender-{{ $student->gender === 'L' ? 'male' : 'female' }} me-0.5"></i>
                         {{ $student->gender === 'L' ? 'Laki-laki' : 'Perempuan' }}
                     </span>
@@ -128,7 +128,7 @@
                 </h1>
 
                 <!-- Info Chips Sejajar -->
-                <div class="d-flex flex-wrap align-items-center gap-1.5 gap-sm-2">
+                <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-2">
                     <span class="porsis-info-chip">
                         <i class="bi bi-tag text-purple me-1"></i>Panggilan: <strong>{{ $student->nickname ?: '-' }}</strong>
                     </span>
@@ -150,7 +150,7 @@
                 <div class="rounded-4 p-3 d-flex flex-column gap-2 text-center text-md-start" style="background: #FAF8FC; border: 1.5px solid #E9D8FD; min-width: 210px;">
                     <div class="d-flex align-items-center justify-content-between gap-2">
                         <span class="text-muted small fw-bold">Kelengkapan Data</span>
-                        <span class="badge rounded-pill px-2.5 py-1 fw-bold {{ $student->data_completion_status === 'Lengkap' ? 'bg-success text-white' : 'bg-warning text-dark' }}" style="font-size: 0.72rem;">
+                        <span class="badge rounded-pill px-2 py-1 fw-bold {{ $student->data_completion_status === 'Lengkap' ? 'bg-success text-white' : 'bg-warning text-dark' }}" style="font-size: 0.72rem;">
                             {{ $student->data_completion_status }}
                         </span>
                     </div>
@@ -176,21 +176,21 @@
 
     <!-- Nav Tabs Modern (Pill Navigation) -->
     <div class="bg-white p-2 rounded-4 shadow-sm border mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2 porsis-nav-container" style="border-color: #ECE7F5 !important;">
-        <ul class="nav nav-pills gap-1.5 mb-0" id="porsisPublicTab" role="tablist">
+        <ul class="nav nav-pills gap-2 mb-0" id="porsisPublicTab" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active rounded-pill px-3.5 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-siswa-btn" data-bs-toggle="pill" data-bs-target="#tab-siswa" type="button" role="tab" aria-controls="tab-siswa" aria-selected="true" style="font-size: 0.84rem;">
+                <button class="nav-link active rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-siswa-btn" data-bs-toggle="pill" data-bs-target="#tab-siswa" type="button" role="tab" aria-controls="tab-siswa" aria-selected="true" style="font-size: 0.84rem;">
                     <i class="bi bi-person-badge-fill"></i>
                     <span>1. Biodata Calon Murid</span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link rounded-pill px-3.5 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-ortu-btn" data-bs-toggle="pill" data-bs-target="#tab-ortu" type="button" role="tab" aria-controls="tab-ortu" aria-selected="false" style="font-size: 0.84rem;">
+                <button class="nav-link rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-ortu-btn" data-bs-toggle="pill" data-bs-target="#tab-ortu" type="button" role="tab" aria-controls="tab-ortu" aria-selected="false" style="font-size: 0.84rem;">
                     <i class="bi bi-people-fill"></i>
                     <span>2. Orang Tua & Wali Murid</span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link rounded-pill px-3.5 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-ppdb-btn" data-bs-toggle="pill" data-bs-target="#tab-ppdb" type="button" role="tab" aria-controls="tab-ppdb" aria-selected="false" style="font-size: 0.84rem;">
+                <button class="nav-link rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2" id="tab-ppdb-btn" data-bs-toggle="pill" data-bs-target="#tab-ppdb" type="button" role="tab" aria-controls="tab-ppdb" aria-selected="false" style="font-size: 0.84rem;">
                     <i class="bi bi-file-earmark-check-fill"></i>
                     <span>3. Riwayat Seleksi & Dokumen</span>
                 </button>
@@ -210,7 +210,7 @@
         <div class="tab-pane fade show active" id="tab-siswa" role="tabpanel" aria-labelledby="tab-siswa-btn">
             <div class="porsis-cards-stack">
                 <!-- Card 1: Dokumen Kependudukan & Nomor Registrasi -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
                         <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #6B2D8C; font-size: 0.95rem;">
                             <i class="bi bi-card-heading"></i>
@@ -278,7 +278,7 @@
                 </div>
 
                 <!-- Card 2: Kontak & Domisili Tempat Tinggal -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
                         <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #0284C7; font-size: 0.95rem;">
                             <i class="bi bi-geo-alt-fill"></i>
@@ -296,7 +296,7 @@
                                 <div class="d-flex align-items-center justify-content-between mt-1">
                                     <span class="tile-value">{{ $student->phone ?: '-' }}</span>
                                     @if($studentWa)
-                                        <a href="https://wa.me/{{ $studentWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-2.5 py-0.5 text-white" style="font-size: 0.74rem;">
+                                        <a href="https://wa.me/{{ $studentWa }}" target="_blank" class="btn btn-sm btn-success rounded-pill px-2 py-0.5 text-white" style="font-size: 0.74rem;">
                                             <i class="bi bi-whatsapp me-1"></i> Chat
                                         </a>
                                     @endif
@@ -313,7 +313,7 @@
                             <div class="porsis-data-tile">
                                 <span class="tile-label">Status Tempat Tinggal Anak</span>
                                 <div class="mt-1">
-                                    <span class="badge rounded-pill bg-light text-dark border px-2.5 py-1 fw-semibold">
+                                    <span class="badge rounded-pill bg-light text-dark border px-2 py-1 fw-semibold">
                                         <i class="bi bi-house-door-fill text-success me-1"></i>{{ $student->residence_type ?: 'Bersama Orang Tua' }}
                                     </span>
                                 </div>
@@ -348,7 +348,7 @@
                 </div>
 
                 <!-- Card 3: Metrik Fisik & Mobilitas -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
                         <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #10B981; font-size: 0.95rem;">
                             <i class="bi bi-heart-pulse-fill"></i>
@@ -392,7 +392,7 @@
                 </div>
 
                 <!-- Card 4: Riwayat Pendidikan & Silsilah Keluarga -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
                         <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #8B5CF6; font-size: 0.95rem;">
                             <i class="bi bi-mortarboard-fill"></i>
@@ -446,7 +446,7 @@
                                 <span class="tile-label">Cita-Cita Murid</span>
                                 <span class="tile-value mt-1">
                                     @if($student->aspiration)
-                                        <span class="badge bg-purple-subtle text-purple border px-2.5 py-1" style="background:#F3E8FF;color:#6B2D8C;border-color:#E9D8FD !important;">
+                                        <span class="badge bg-purple-subtle text-purple border px-2 py-1" style="background:#F3E8FF;color:#6B2D8C;border-color:#E9D8FD !important;">
                                             <i class="bi bi-star-fill text-warning me-1"></i>{{ $student->aspiration }}
                                         </span>
                                     @else
@@ -469,7 +469,7 @@
                 <div class="row g-4">
                     <!-- BIODATA AYAH KANDUNG -->
                     <div class="col-12 col-lg-6">
-                        <div class="card border-0 rounded-4 shadow-sm bg-white h-100 p-3.5 p-md-4 position-relative" style="border: 1px solid #ECE7F5 !important;">
+                        <div class="card border-0 rounded-4 shadow-sm bg-white h-100 p-3 p-md-4 position-relative" style="border: 1px solid #ECE7F5 !important;">
                             <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 36px; height: 36px; background: #0284C7; font-size: 1.1rem;">
@@ -519,7 +519,7 @@
                                         <div class="porsis-data-tile h-100">
                                             <span class="tile-label">Pendidikan Terakhir</span>
                                             <div class="mt-1">
-                                                <span class="badge bg-light text-dark border px-2.5 py-1 fw-bold">{{ $student->father_education ?: '-' }}</span>
+                                                <span class="badge bg-light text-dark border px-2 py-1 fw-bold">{{ $student->father_education ?: '-' }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -557,7 +557,7 @@
 
                     <!-- BIODATA IBU KANDUNG -->
                     <div class="col-12 col-lg-6">
-                        <div class="card border-0 rounded-4 shadow-sm bg-white h-100 p-3.5 p-md-4 position-relative" style="border: 1px solid #ECE7F5 !important;">
+                        <div class="card border-0 rounded-4 shadow-sm bg-white h-100 p-3 p-md-4 position-relative" style="border: 1px solid #ECE7F5 !important;">
                             <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 36px; height: 36px; background: #EC4899; font-size: 1.1rem;">
@@ -607,7 +607,7 @@
                                         <div class="porsis-data-tile h-100">
                                             <span class="tile-label">Pendidikan Terakhir</span>
                                             <div class="mt-1">
-                                                <span class="badge bg-light text-dark border px-2.5 py-1 fw-bold">{{ $student->mother_education ?: '-' }}</span>
+                                                <span class="badge bg-light text-dark border px-2 py-1 fw-bold">{{ $student->mother_education ?: '-' }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -645,7 +645,7 @@
                 </div>
 
                 <!-- KARTU WALI MURID (OPSIONAL) -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom">
                         <div class="d-flex align-items-center gap-2">
                             <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #64748B; font-size: 0.95rem;">
@@ -656,7 +656,7 @@
                                 <small class="text-muted">Data penanggung jawab jika calon murid tidak tinggal bersama orang tua</small>
                             </div>
                         </div>
-                        <span class="badge rounded-pill bg-light text-muted border px-2.5 py-1">
+                        <span class="badge rounded-pill bg-light text-muted border px-2 py-1">
                             {{ $student->guardian_name ? 'Tercatat Wali' : 'Tidak Ada Wali' }}
                         </span>
                     </div>
@@ -715,7 +715,7 @@
                             </div>
                         </div>
                     @else
-                        <div class="p-3.5 rounded-3 text-center bg-light border border-dashed text-muted" style="border-color: #E2E8F0 !important;">
+                        <div class="p-3 rounded-3 text-center bg-light border border-dashed text-muted" style="border-color: #E2E8F0 !important;">
                             <i class="bi bi-shield-check text-success fs-3 d-block mb-1"></i>
                             <div class="fw-semibold text-dark small">Calon murid tercatat tinggal bersama Orang Tua.</div>
                             <small class="text-secondary">Data wali murid tidak perlu diisi.</small>
@@ -730,7 +730,7 @@
         <!-- ======================================================== -->
         <div class="tab-pane fade" id="tab-ppdb" role="tabpanel" aria-labelledby="tab-ppdb-btn">
             <div class="porsis-cards-stack">
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <div class="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom flex-wrap gap-2">
                         <div class="d-flex align-items-center gap-2">
                             <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: #6B2D8C; font-size: 0.95rem;">
@@ -742,7 +742,7 @@
                             </div>
                         </div>
 
-                        <span class="badge rounded-pill px-3 py-1.5 fw-bold bg-success text-white">
+                        <span class="badge rounded-pill px-3 py-1 fw-bold bg-success text-white">
                             <i class="bi bi-check2-circle me-1"></i>Status: {{ $registration->status }}
                         </span>
                     </div>
@@ -755,7 +755,7 @@
                                     <span class="tile-value font-monospace fw-bold text-purple" style="color: #6B2D8C;">
                                         {{ $registration->registration_number }}
                                     </span>
-                                    <a href="{{ route('registration.result', $registration->registration_number) }}" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5" style="font-size: 0.74rem;">
+                                    <a href="{{ route('registration.result', $registration->registration_number) }}" class="btn btn-sm btn-outline-primary rounded-pill px-2 py-0.5" style="font-size: 0.74rem;">
                                         Bukti <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
@@ -799,7 +799,7 @@
                 </div>
 
                 <!-- Timeline Riwayat Perubahan Status -->
-                <div class="card border-0 rounded-4 shadow-sm bg-white p-3.5 p-md-4" style="border: 1px solid #ECE7F5 !important;">
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-3 p-md-4" style="border: 1px solid #ECE7F5 !important;">
                     <h6 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
                         <i class="bi bi-clock-history text-purple" style="color: #6B2D8C;"></i>
                         <span>Riwayat Perkembangan Seleksi Calon Murid</span>

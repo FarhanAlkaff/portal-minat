@@ -33,24 +33,6 @@
 <!-- Content Section -->
 <section class="py-5" style="background: var(--azhar-cream);">
     <div class="container py-2" style="max-width: 920px;">
-        <!-- Kategori Filter Pills -->
-        @php
-            $categories = $faqs->pluck('category')->unique()->filter()->values();
-        @endphp
-        @if($categories->count() > 1)
-            <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 mb-4 pb-2" id="faqCategoryFilter">
-                <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold filter-btn active" data-filter="all">
-                    Semua Kategori <span class="badge rounded-pill bg-white text-dark ms-1">{{ $faqs->count() }}</span>
-                </button>
-                @foreach($categories as $cat)
-                    @php $catCount = $faqs->where('category', $cat)->count(); @endphp
-                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold filter-btn" data-filter="{{ Str::slug($cat) }}">
-                        {{ $cat }} <span class="badge rounded-pill bg-white text-dark ms-1">{{ $catCount }}</span>
-                    </button>
-                @endforeach
-            </div>
-        @endif
-
         <!-- Empty Search Notice -->
         <div id="faqNoResults" class="text-center py-5 d-none">
             <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: #F3E8FF; color: var(--azhar-green);">
@@ -266,10 +248,7 @@
         const searchInput = document.getElementById('faqSearchInput');
         const clearBtn = document.getElementById('faqSearchClear');
         const items = document.querySelectorAll('.faq-item');
-        const filterBtns = document.querySelectorAll('#faqCategoryFilter .filter-btn');
         const noResults = document.getElementById('faqNoResults');
-
-        let activeCategory = 'all';
 
         function filterFaq() {
             const query = searchInput.value.trim().toLowerCase();
@@ -282,13 +261,10 @@
             }
 
             items.forEach(item => {
-                const itemCategory = item.getAttribute('data-category');
                 const keywords = item.getAttribute('data-keywords') || '';
-
-                const matchesCategory = (activeCategory === 'all' || itemCategory === activeCategory);
                 const matchesSearch = (query === '' || keywords.includes(query));
 
-                if (matchesCategory && matchesSearch) {
+                if (matchesSearch) {
                     item.classList.remove('d-none');
                     visibleCount++;
                 } else {
@@ -311,21 +287,8 @@
             searchInput.focus();
         });
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function () {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                activeCategory = this.getAttribute('data-filter');
-                filterFaq();
-            });
-        });
-
         window.resetFaqSearch = function () {
             searchInput.value = '';
-            activeCategory = 'all';
-            filterBtns.forEach(b => b.classList.remove('active'));
-            const allBtn = document.querySelector('[data-filter="all"]');
-            if (allBtn) allBtn.classList.add('active');
             filterFaq();
         };
     });

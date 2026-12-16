@@ -102,7 +102,7 @@
 
                 <div class="col-md-4">
                     <label class="form-label required">Tahun Ajaran Tujuan</label>
-                    <select name="academic_year_id" class="form-select" required data-testid="alumni-year">
+                    <select name="academic_year_id" class="form-select js-shadcn-select" required data-testid="alumni-year">
                         @foreach($years as $y)
                             <option value="{{ $y->id }}" @selected(old('academic_year_id', $years->firstWhere('is_active', true)?->id) == $y->id)>{{ $y->name }}</option>
                         @endforeach
@@ -110,7 +110,7 @@
                 </div>
                 <div class="col-md-4">
                     <label class="form-label required">Jenjang / Grade Tujuan</label>
-                    <select name="grade_id" class="form-select" required data-testid="alumni-grade">
+                    <select name="grade_id" class="form-select js-shadcn-select" required data-testid="alumni-grade">
                         @foreach($grades as $g)
                             <option value="{{ $g->id }}" @selected(old('grade_id') == $g->id)>{{ $g->code }} — {{ $g->name }}</option>
                         @endforeach
@@ -118,7 +118,7 @@
                 </div>
                 <div class="col-md-4">
                     <label class="form-label required">Kampus Tujuan</label>
-                    <select name="campus_id" class="form-select" required data-testid="alumni-campus">
+                    <select name="campus_id" class="form-select js-shadcn-select" required data-testid="alumni-campus">
                         @foreach($campuses as $c)
                             <option value="{{ $c->id }}" @selected(old('campus_id') == $c->id)>{{ $c->name }}</option>
                         @endforeach
@@ -143,4 +143,7 @@
         </div>
     @endif
 </div>
+@push('scripts')
+    @include('partials.shadcn-select')
+@endpush
 @endsection

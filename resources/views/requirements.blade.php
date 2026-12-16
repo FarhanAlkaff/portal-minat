@@ -24,7 +24,7 @@
     <div class="container py-2" style="max-width: 1200px;">
         <!-- Filter Jenjang Tabs (Responsif) -->
         @if(count($requirements) > 1)
-            <div class="d-flex align-items-center justify-content-center flex-wrap gap-1.5 mb-4 pb-2" id="reqFilterTabs">
+            <div class="d-flex align-items-center justify-content-center flex-wrap gap-2 mb-4 pb-2" id="reqFilterTabs">
                 <button type="button" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold filter-tab-btn active" data-target="all">
                     Semua Jenjang
                 </button>
@@ -70,7 +70,7 @@
                             </div>
 
                             <!-- List Persyaratan -->
-                            <div class="d-flex flex-column gap-2.5 flex-grow-1">
+                            <div class="d-flex flex-column gap-2 flex-grow-1">
                                 @foreach($req['items'] as $item)
                                     @php
                                         $hasStar = str_ends_with(trim($item), '*');
@@ -101,20 +101,23 @@
         </div>
 
         <!-- Catatan & Keterangan Tambahan -->
-        <div class="card border-0 rounded-4 shadow-xs mt-4 mt-lg-5 p-3.5 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
+        <div class="card border-0 rounded-4 shadow-xs mt-4 mt-lg-5 p-3 p-md-4" style="background: linear-gradient(135deg, #FAF7FD 0%, #F4EEF8 100%); border: 1.5px solid #E9D8FD !important;">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-                <div class="d-flex align-items-start gap-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-0.5" style="width: 38px; height: 38px; background: #F3E8FF; color: #6B2D8C; font-size: 1.15rem;">
-                        <i class="bi bi-info-circle-fill"></i>
+                <div class="d-flex flex-column flex-sm-row align-items-start gap-2 gap-sm-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: #F3E8FF; color: #6B2D8C; font-size: 1.15rem;">
+                            <i class="bi bi-info-circle-fill"></i>
+                        </div>
+                        <strong class="text-dark d-sm-none" style="font-size: 0.92rem; line-height: 1.3;">Catatan Penting Calon Murid &amp; Orang Tua:</strong>
                     </div>
                     <div class="small text-secondary" style="line-height: 1.6;">
-                        <strong class="text-dark d-block mb-1">Catatan Penting Calon Murid & Orang Tua:</strong>
-                        <div>• Berkas bertanda bintang (<span class="text-danger fw-bold">*</span>) wajib diserahkan saat pelaksanaan observasi tatap muka.</div>
-                        <div>• Pembayaran uang pendaftaran dapat diselesaikan secara online atau melalui kasir resmi sekolah.</div>
+                        <strong class="text-dark d-none d-sm-block mb-1">Catatan Penting Calon Murid &amp; Orang Tua:</strong>
+                        <div class="mb-1">• Berkas bertanda bintang (<span class="text-danger fw-bold">*</span>) wajib diserahkan saat pelaksanaan observasi tatap muka.</div>
+                        <div class="mb-1">• Pembayaran uang pendaftaran dapat diselesaikan secara online atau melalui kasir resmi sekolah.</div>
                         <div>• Bukti Pendaftaran Resmi format PDF dapat diunduh langsung setelah mengisi formulir pendaftaran.</div>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 flex-shrink-0 justify-content-md-end flex-wrap req-action-buttons">
+                <div class="d-flex align-items-center gap-2 flex-shrink-0 justify-content-md-end flex-wrap req-action-buttons pt-1 pt-md-0">
                     @php
                         $phone = $settings['contact_phone'] ?? '0711-000-0000';
                         $cleanPhone = preg_replace('/[^0-9+]/', '', (string)$phone);
@@ -250,21 +253,18 @@
         }
         .req-action-buttons {
             width: 100%;
-        }
-        .btn-whatsapp, .btn-req-register {
-            font-size: 0.8rem;
-            padding: 0.45rem 0.95rem;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .req-action-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem !important;
         }
-        .btn-whatsapp, .btn-req-register {
-            flex: 1 1 auto;
+        .req-action-buttons .btn-whatsapp,
+        .req-action-buttons .shiny-cta {
+            flex: 1 1 calc(50% - 0.25rem);
+            display: inline-flex !important;
+            justify-content: center;
             text-align: center;
+            font-size: 0.8rem !important;
+            padding: 0.5rem 0.75rem !important;
         }
     }
 </style>

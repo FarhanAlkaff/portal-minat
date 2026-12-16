@@ -39,7 +39,7 @@
                     <div class="row g-3">
                         <div class="col-md-4">
                             <label class="form-label required">Tahun Ajaran</label>
-                            <select name="academic_year_id" id="academic_year_id" class="form-select" required
+                            <select name="academic_year_id" id="academic_year_id" class="form-select js-shadcn-select" required
                                 data-testid="input-academic-year">
                                 <option value="">— Pilih —</option>
                                 @foreach($years as $y)
@@ -50,7 +50,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label required">Jenjang / Grade</label>
-                            <select name="grade_id" id="grade_id" class="form-select" required data-testid="input-grade">
+                            <select name="grade_id" id="grade_id" class="form-select js-shadcn-select" required data-testid="input-grade">
                                 <option value="">— Pilih —</option>
                                 @foreach($grades as $g)
                                     <option value="{{ $g->id }}" @selected(old('grade_id', $preselectedGrade) == $g->id)>
@@ -102,7 +102,7 @@
                         <div id="ageResult" class="mt-2"></div>
                     </div>
                     <div class="mb-3"><label class="form-label required">Status Keluarga</label>
-                        <select name="family_status" class="form-select" required data-testid="input-family-status">
+                        <select name="family_status" class="form-select js-shadcn-select" required data-testid="input-family-status">
                             @foreach(['Anak Kandung', 'Anak Tiri', 'Anak Angkat', 'Lainnya'] as $s)
                                 <option value="{{ $s }}" @selected(old('family_status') === $s)>{{ $s }}</option>
                             @endforeach
@@ -181,14 +181,14 @@
                         Pendaftaran</h5>
                     <div class="row g-3">
                         <div class="col-md-6"><label class="form-label required">Kampus</label>
-                            <select name="campus_id" class="form-select" required data-testid="input-campus">
+                            <select name="campus_id" class="form-select js-shadcn-select" required data-testid="input-campus">
                                 @foreach($campuses as $c)
                                     <option value="{{ $c->id }}" @selected(old('campus_id') == $c->id)>{{ $c->name }} —
                                 {{ $c->address }}</option>@endforeach
                             </select>
                         </div>
                         <div class="col-md-6"><label class="form-label required">Kategori Siswa</label>
-                            <select name="student_category_id" class="form-select" required data-testid="input-category">
+                            <select name="student_category_id" class="form-select js-shadcn-select" required data-testid="input-category">
                                 @foreach($categories as $c)
                                     <option value="{{ $c->id }}" @selected(old('student_category_id') == $c->id)>{{ $c->name }}
                                 </option>@endforeach
@@ -372,4 +372,5 @@
         });
         $('#btnSubmit').addEventListener('click', () => $('#regForm').submit());
     </script>
+    @include('partials.shadcn-select')
 @endpush

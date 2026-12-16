@@ -9,7 +9,7 @@
             <i class="bi bi-arrow-left"></i> Kembali ke Bukti Pendaftaran
         </a>
         <div class="text-muted d-none d-sm-block">
-            <span class="badge bg-purple-subtle text-purple border px-2.5 py-1" style="background: #F3E8FF; border-color: #E9D8FD !important; color: #6B2D8C;">
+            <span class="badge bg-purple-subtle text-purple border px-2 py-1" style="background: #F3E8FF; border-color: #E9D8FD !important; color: #6B2D8C;">
                 <i class="bi bi-mortarboard-fill me-1"></i> PORTAL SISWA (PORSIS)
             </span>
         </div>
@@ -17,10 +17,10 @@
 
     <!-- Alert Header Integrasi -->
     <div class="card border-0 rounded-4 p-3 p-md-4 mb-3 shadow-sm porsis-header-card" style="background: linear-gradient(135deg, #FAF5FF 0%, #F5EEFA 100%); border: 1.5px solid #E9D8FD !important; border-left: 5px solid #8B5CF6 !important;">
-        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2.5">
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2">
             <div>
                 <div class="d-flex align-items-center gap-2 mb-1.5 flex-wrap">
-                    <span class="badge bg-success text-white px-2.5 py-0.5 rounded-pill fw-bold" style="font-size: 0.72rem;">DITERIMA RESMI</span>
+                    <span class="badge bg-success text-white px-2 py-0.5 rounded-pill fw-bold" style="font-size: 0.72rem;">DITERIMA RESMI</span>
                     <span class="text-muted small">• No. Registrasi: <strong class="text-dark">{{ $registration->registration_number }}</strong></span>
                 </div>
                 <h4 class="fw-bold text-dark mb-1 fs-5 fs-md-4" style="letter-spacing: -0.01em;">Lengkapi Biodata Portal Siswa (PORSIS)</h4>
@@ -30,7 +30,7 @@
             </div>
             <div class="d-flex align-items-center justify-content-between w-100-mobile gap-2 pt-1 pt-md-0 border-top-mobile">
                 <span class="small text-muted d-md-none">Status:</span>
-                <span class="badge {{ $student->data_completion_status === 'Lengkap' ? 'bg-success' : 'bg-warning text-dark' }} px-3 py-1.5 rounded-pill fw-bold" id="mainStatusBadge">
+                <span class="badge {{ $student->data_completion_status === 'Lengkap' ? 'bg-success' : 'bg-warning text-dark' }} px-3 py-1 rounded-pill fw-bold" id="mainStatusBadge">
                     <i class="bi {{ $student->data_completion_status === 'Lengkap' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill' }} me-1"></i>
                     {{ $student->data_completion_status }} (<span id="mainPercentText">{{ $student->completion_percentage }}%</span>)
                 </span>
@@ -39,10 +39,10 @@
     </div>
 
     <!-- STICKY PROGRESS & PENANDA FORM (REAL-TIME LIVE INDICATOR - ULTRA CLEAN & COMPACT) -->
-    <div class="card border-0 rounded-4 shadow-sm p-2.5 p-md-3 mb-4 sticky-top porsis-sticky-tracker">
+    <div class="card border-0 rounded-4 shadow-sm p-2 p-md-3 mb-4 sticky-top porsis-sticky-tracker">
         <!-- Baris 1: Status & Persentase Ringkas -->
         <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-            <div class="d-flex align-items-center gap-1.5 gap-sm-2">
+            <div class="d-flex align-items-center gap-2 gap-sm-2">
                 <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-2xs" style="width: 26px; height: 26px; background: linear-gradient(135deg, #6B2D8C, #9333EA); font-size: 0.8rem;">
                     <i class="bi bi-ui-checks-grid"></i>
                 </div>
@@ -50,7 +50,7 @@
             </div>
 
             <div class="d-flex align-items-center gap-2">
-                <span class="badge rounded-pill border px-2.5 py-1 text-nowrap d-inline-flex align-items-center gap-1.5 shadow-2xs" style="background: #FAF5FF; border-color: #E9D8FD !important; font-size: 0.72rem;" id="statSummaryText">
+                <span class="badge rounded-pill border px-2 py-1 text-nowrap d-inline-flex align-items-center gap-2 shadow-2xs" style="background: #FAF5FF; border-color: #E9D8FD !important; font-size: 0.72rem;" id="statSummaryText">
                     <span class="fw-bold" style="color: #6B2D8C;"><span id="statFilledCount">0</span> Terisi</span>
                     <span class="text-muted" style="opacity: 0.6;">•</span>
                     <span id="statReqStatus" class="fw-semibold text-warning-emphasis">Memuat...</span>
@@ -113,7 +113,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="badge rounded-pill px-2.5 py-1 fw-bold" id="sec-badge-1" style="font-size: 0.72rem;">
+                    <span class="badge rounded-pill px-2 py-1 fw-bold" id="sec-badge-1" style="font-size: 0.72rem;">
                         Memuat...
                     </span>
                 </div>
@@ -409,7 +409,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="badge rounded-pill px-2.5 py-1 fw-bold" id="sec-badge-2" style="font-size: 0.72rem;">
+                    <span class="badge rounded-pill px-2 py-1 fw-bold" id="sec-badge-2" style="font-size: 0.72rem;">
                         Memuat...
                     </span>
                 </div>
@@ -506,7 +506,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="badge rounded-pill px-2.5 py-1 fw-bold" id="sec-badge-3" style="font-size: 0.72rem;">
+                    <span class="badge rounded-pill px-2 py-1 fw-bold" id="sec-badge-3" style="font-size: 0.72rem;">
                         Memuat...
                     </span>
                 </div>
@@ -603,7 +603,7 @@
                     </div>
                 </div>
                 <div>
-                    <span class="badge rounded-pill px-2.5 py-1 fw-medium bg-light text-muted border" id="sec-badge-4" style="font-size: 0.72rem;">
+                    <span class="badge rounded-pill px-2 py-1 fw-medium bg-light text-muted border" id="sec-badge-4" style="font-size: 0.72rem;">
                         Opsional
                     </span>
                 </div>
@@ -1234,7 +1234,7 @@
                 if (s === 4) {
                     if (st.filled === 0) {
                         if (badge) {
-                            badge.className = 'badge rounded-pill px-3 py-1.5 fw-medium bg-light text-muted border';
+                            badge.className = 'badge rounded-pill px-3 py-1 fw-medium bg-light text-muted border';
                             badge.innerHTML = '<i class="bi bi-info-circle me-1"></i> Opsional';
                         }
                         if (jumpBadge) {
@@ -1243,7 +1243,7 @@
                         }
                     } else {
                         if (badge) {
-                            badge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-success text-white';
+                            badge.className = 'badge rounded-pill px-3 py-1 fw-bold bg-success text-white';
                             badge.innerHTML = '<i class="bi bi-check2-circle me-1"></i> ' + st.filled + ' Terisi';
                         }
                         if (jumpBadge) {
@@ -1257,7 +1257,7 @@
 
                     if (isAllRequiredDone) {
                         if (badge) {
-                            badge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-success text-white';
+                            badge.className = 'badge rounded-pill px-3 py-1 fw-bold bg-success text-white';
                             badge.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Data Wajib Lengkap (' + st.filled + ' Terisi)';
                         }
                         if (jumpBadge) {
@@ -1266,7 +1266,7 @@
                         }
                     } else {
                         if (badge) {
-                            badge.className = 'badge rounded-pill px-3 py-1.5 fw-bold bg-warning text-dark';
+                            badge.className = 'badge rounded-pill px-3 py-1 fw-bold bg-warning text-dark';
                             badge.innerHTML = '<i class="bi bi-exclamation-circle me-1"></i> Sisa ' + missingReq + ' Data Wajib';
                         }
                         if (jumpBadge) {
@@ -1320,10 +1320,10 @@
 
             if (mainStatusBadge) {
                 if (remainingRequired === 0 && requiredTotal > 0) {
-                    mainStatusBadge.className = 'badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill fw-bold';
+                    mainStatusBadge.className = 'badge bg-success-subtle text-success border border-success-subtle px-3 py-1 rounded-pill fw-bold';
                     mainStatusBadge.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Data Lengkap (' + percentage + '%)';
                 } else {
-                    mainStatusBadge.className = 'badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1.5 rounded-pill fw-bold';
+                    mainStatusBadge.className = 'badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill fw-bold';
                     mainStatusBadge.innerHTML = '<i class="bi bi-clock-history me-1"></i> Belum Lengkap (' + percentage + '%)';
                 }
             }
